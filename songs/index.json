@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-11-27T05:46:47Z",
+ "generatedAt": "2026-11-27T09:14:38Z",
  "songs": [
   {
    "id": "are-you-lonesome-tonight",
@@ -244,6 +244,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:05Z",
    "key": "G major"
+  },
+  {
+   "id": "propuesta",
+   "page": "songs/propuesta/",
+   "title": "Propuesta",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-11-27T09:14:36Z",
+   "key": "D, then E♭"
   },
   {
    "id": "seria-fantastico",

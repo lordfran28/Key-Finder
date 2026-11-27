@@ -29,6 +29,7 @@ SONGS = {
  'for-all-we-know': ('For All We Know', 'cand2/fawk', 'cand2/fawk/fawk-with-hartman.mp3', 'cand2/fawk/fawk-guitar.mp3', False, 'https://claude.ai/artifact/ADVd6hX4bytUQvND41D3Ce'),
  'what-a-difference-a-day-made': ('What a Diff’rence a Day Made', 'cand2/wad', 'cand2/wad/wad-long-voice.mp3', 'cand2/wad/wad-long-guitar.mp3', False, 'https://claude.ai/artifact/Prio4YakfMdJKrbtph8KXV'),
  'i-wonder-whos-kissing-her-now': ('I Wonder Who’s Kissing Her Now', 'imp/khn', 'imp/khn/iwonder-full-dean.mp3', FF + '/i-wonder-whos-kissing-her-now/iwonder-full.mp3', True, 'https://claude.ai/artifact/2UiV3kZd44SBgjFsJicj9t'),
+ 'propuesta': ('Propuesta', None, '/home/claude/prop/out/propuesta-voice.mp3', FF + '/propuesta/propuesta-guitar.mp3', False, ''),
  'llegar-a-viejo': ('Llegar a viejo', None, '/home/claude/llegar/out/llegar-voice.mp3', FF + '/llegar-a-viejo/llegar-guitar.mp3', False, ''),
  'seria-fantastico': ('Sería fantástico', 'imp/seria', 'imp/seria/serrat-voice.mp3', FF + '/seria-fantastico/serrat-guitar.mp3', False, 'https://claude.ai/artifact/9ngaXqjVvuoUwYW611g9ax'),
  'barquito-de-papel': ('Barquito de papel', 'imp/bq', 'imp/bq/bq-with-serrat.mp3', 'imp/bq/bq-guitar.mp3', False, 'https://claude.ai/artifact/41Ke1uXfPjvGgNGxdb4nAW'),
@@ -119,6 +120,7 @@ VOICES = {
  'glinka-ya-pomnyu': (HERE_SP + '/imp/yapomnyu/irm-voice.mp3', FF + '/glinka-ya-pomnyu/irm-guitar.mp3'),
  'ochi-chyornye': (HERE_SP + '/imp/ochi/oci-voice.mp3', HERE_SP + '/imp/ochi/oci-guitar.mp3'),
  'are-you-lonesome-tonight': (HERE_SP + '/imp/lonesome/are-you-lonesome-tonight-full.mp3', None),
+ 'propuesta': ('/home/claude/prop/out/propuesta-voice.mp3', FF + '/propuesta/propuesta-guitar.mp3'),
  'llegar-a-viejo': ('/home/claude/llegar/out/llegar-voice.mp3', FF + '/llegar-a-viejo/llegar-guitar.mp3'),
 }
 

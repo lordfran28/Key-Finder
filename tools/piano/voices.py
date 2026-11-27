@@ -9,6 +9,7 @@ UNLOCK = SP + '/unlock.mjs'
 SR = 44100
 # songs whose guitar page has more than one pair of tracks: (track with the singer, guitar alone)
 PAIRS = {
+ 'llegar-a-viejo': ('/home/claude/llegar/out/llegar-voice.mp3', '/home/claude/fret-finder/songs/llegar-a-viejo/llegar-guitar.mp3'),
  'what-a-difference-a-day-made': ('wad-long-voice.mp3.locked', 'wad-long-full.mp3'),      # the guitar with the trumpet
  'i-wonder-whos-kissing-her-now': ('iwonder-full-dean.mp3.locked', 'iwonder-full.mp3'),
  'you-dont-mess-around-with-jim': ('jim-voice.mp3.locked', 'jim-guitar.mp3'),
@@ -33,7 +34,7 @@ def pair(slug):
         G = [f for f in files if f.endswith('-guitar.mp3')]
         if len(L) != 1 or len(G) != 1: raise SystemExit(f'{slug}: tracks {files}')
         v, g = L[0], G[0]
-    return (os.path.join(FF, slug, v), os.path.join(FF, slug, g))
+    return (v if v.startswith('/') else os.path.join(FF, slug, v), g if g.startswith('/') else os.path.join(FF, slug, g))
 
 def decode(path, sr=SR, ch=2):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', str(ch), '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout

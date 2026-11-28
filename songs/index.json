@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-11-27T09:14:38Z",
+ "generatedAt": "2026-11-28T05:28:21Z",
  "songs": [
   {
    "id": "are-you-lonesome-tonight",
@@ -298,6 +298,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:17Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "the-very-thought-of-you",
+   "page": "songs/the-very-thought-of-you/",
+   "title": "The Very Thought of You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-11-28T05:28:19Z",
+   "key": "A♭ major"
   },
   {
    "id": "viva-la-vida",

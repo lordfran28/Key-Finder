@@ -9,6 +9,7 @@ UNLOCK = SP + '/unlock.mjs'
 SR = 44100
 # songs whose guitar page has more than one pair of tracks: (track with the singer, guitar alone)
 PAIRS = {
+ 'the-very-thought-of-you': ('/home/claude/tvt/out/tvt-voice.mp3', '/home/claude/fret-finder/songs/the-very-thought-of-you/tvt-guitar.mp3'),
  'propuesta': ('/home/claude/prop/out/propuesta-voice.mp3', '/home/claude/fret-finder/songs/propuesta/propuesta-guitar.mp3'),
  'llegar-a-viejo': ('/home/claude/llegar/out/llegar-voice.mp3', '/home/claude/fret-finder/songs/llegar-a-viejo/llegar-guitar.mp3'),
  'what-a-difference-a-day-made': ('wad-long-voice.mp3.locked', 'wad-long-full.mp3'),      # the guitar with the trumpet

@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-11-28T06:18:15Z",
+ "generatedAt": "2026-11-29T00:59:41Z",
  "songs": [
   {
    "id": "are-you-lonesome-tonight",
@@ -253,15 +253,6 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:05Z",
    "key": "G major"
-  },
-  {
-   "id": "pretend-you-dont-see-her",
-   "page": "songs/pretend-you-dont-see-her/",
-   "title": "Pretend You Don’t See Her",
-   "kind": "arrangement",
-   "instrument": "piano",
-   "addedAt": "2026-11-28T06:18:15Z",
-   "key": "E minor, then F minor"
   },
   {
    "id": "propuesta",

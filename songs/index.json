@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-11-29T00:59:41Z",
+ "generatedAt": "2026-11-29T01:14:50Z",
  "songs": [
   {
    "id": "are-you-lonesome-tonight",
@@ -126,7 +126,7 @@
    "kind": "arrangement",
    "instrument": "piano",
    "addedAt": "2026-11-28T06:03:31Z",
-   "key": "E♭ major"
+   "key": "A♭ major"
   },
   {
    "id": "i-wish-you-love",

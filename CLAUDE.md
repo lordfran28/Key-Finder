@@ -78,7 +78,7 @@ The same rules as Fret Finder.
 
 - **The same design as Fret Finder and Valve Finder, with a slight variance.** The owner wants the three to read as brothers. Same layout, type and pieces: one music-stand column; a framed title (eyebrow "For the piano", the name, a short line) with an old painting of a man playing the instrument cut into a 17th-century silk on the right; a faint silk behind the whole page; songs on parchment cards; the owner page with "← Songs"; credits at the foot over a band of the same silk. When a sister site changes its look, follow it here.
 - The variance is the colour and the pictures. Fret Finder is madder red, Valve Finder brass; Key Finder is ivory and ebony with Vermeer's ultramarine. Its silk is a 17th-century Italian velvet (The Met 229429) recoloured blue on ivory and blue on ebony; its title painting is Abraham Ragueneau's *Portrait of a Man at a Harpsichord* (1670, Frans Hals Museum). `tools/piano/design.py` makes the velvet and `tools/piano/heroes.py` cuts the title paintings for Key Finder and Fret Finder.
-- **The title paintings show men here and on Fret Finder.** The owner wanted a man playing the instrument: Ragueneau's harpsichordist here, Watteau's *Mezzetin* on Fret Finder. Valve Finder keeps Vermeer's Clio, by his choice.
+- **The title paintings.** Ragueneau's harpsichordist here. Fret Finder's title is Rosso Fiorentino's angel with the lute since 27 December 2026 (his choice); Watteau's *Mezzetin* and Manfredi's lute player stand as plates after its songs. Valve Finder keeps Vermeer's Clio, by his choice.
 - EB Garamond and IM Fell French Canon, served from `assets/fonts`. Light and dark follow the device.
 - Still to come: the faint paintings that stand behind the songs on the sister sites (Fret Finder's Baroque guitarists, Valve Finder's trumpeters). Here they will be players at keyboards, once their files are in.
 - Only real, public-domain paintings, photographs and historical pieces. Never newly drawn or generated imagery: the owner says it looks AI-made.
@@ -92,9 +92,9 @@ The same rules as Fret Finder.
 - **Write commit messages for the player.** Say in plain words what changed for him, not which function moved.
 - Each site is its own repository. Don't change Fret Finder or Valve Finder from here.
 
-## Where it stands (8 November 2026)
+## Where it stands (27 December 2026)
 
 - Built: the library, the owner page, the song-page look, the import tool and the song-list workflow; slower tracks; the music stand, the shape book and the library's progress (5 November).
-- 40 songs, built with the tools in `tools/piano/` (see its README). On 8 November every song was rearranged for a beginner: 5 to 15 chords a song (most 12), one shape per chord across the shelf, 106 shapes in the shape book instead of 684. The singer's tracks were rebuilt over the new piano.
+- 98 songs (27 December: 54 more from Fret Finder's shelf, piano track only; wrong chords put right in twenty; 139 shapes in the shape book). The first 40 were built with the tools in `tools/piano/` (see its README). On 8 November every song was rearranged for a beginner: 5 to 15 chords a song (most 12), one shape per chord across the shelf, 106 shapes in the shape book instead of 684. The singer's tracks were rebuilt over the new piano.
 - The look now matches the sister sites (see Look and paintings).
 - Live at https://lordfran28.github.io/Key-Finder/ (repository lordfran28/Key-Finder, Pages from `main`, root).

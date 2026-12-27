@@ -27,6 +27,16 @@ RECORDS = {
 NONE = {'it-had-to-be-you', 'dont-get-around-much-anymore'}
 
 def pair(slug):
+    """The two tracks, or None when the song has no singer or the singer's mix isn't at hand in this session."""
+    try:
+        p = _pair(slug)
+    except (SystemExit, OSError, KeyError, ValueError):
+        return None
+    if p is None or not os.path.exists(p[0]): return None
+    if p[0].endswith('.locked') and not os.path.exists(UNLOCK) and not os.path.exists(os.path.join(WORK, slug, 'mix.mp3')): return None
+    return p
+
+def _pair(slug):
     if slug in NONE: return None
     if slug in RECORDS: return (RECORDS[slug], None)
     if slug in PAIRS:

@@ -1314,5 +1314,103 @@
 ],
 "form": "Root and 5th + triad",
 "occ": 52
+},
+"5:7sus4:5": {
+"name": "F7sus4",
+"lh": [
+41,
+51
+],
+"rh": [
+60,
+63,
+70
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"2:dim7:2": {
+"name": "Ddim7",
+"lh": [
+38,
+47
+],
+"rh": [
+59,
+65,
+68
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"2:m7b5:2": {
+"name": "Dm7b5",
+"lh": [
+38,
+48
+],
+"rh": [
+60,
+65,
+68
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"10:maj7:10": {
+"name": "Bbmaj7",
+"lh": [
+46,
+57
+],
+"rh": [
+62,
+65,
+69
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"0:m:0": {
+"name": "Cm",
+"lh": [
+48,
+55
+],
+"rh": [
+60,
+63,
+67
+],
+"form": "Root and 5th + triad",
+"occ": 0
+},
+"9:dim7:9": {
+"name": "Adim7",
+"lh": [
+45,
+54
+],
+"rh": [
+60,
+63,
+66
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"7:m7b5:7": {
+"name": "Gm7b5",
+"lh": [
+43,
+53
+],
+"rh": [
+58,
+61,
+65
+],
+"form": "Shell + rootless",
+"occ": 0
 }
 }

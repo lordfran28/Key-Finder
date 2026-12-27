@@ -51,6 +51,9 @@ SONGS = {
  'ochi-chyornye': ('Очи чёрные (Dark Eyes)', FF + '/ochi-chyornye', 'oci-voice.mp3', 'oci-guitar.mp3', True, 'https://claude.ai/artifact/Dtod3AhL34hbdMYfsuDcQG'),
 }
 
+# songs whose folder on the Fret Finder shelf has another name
+FF_SLUG = {'glinka-ya-pomnyu': 'glinka-ya-pomnyu-chudnoe-mgnovenye'}
+
 def norm(c):
     c = c.replace('♭', 'b').replace('♯', '#').replace('°', 'dim').replace('ø', 'm7b5').replace('Δ', 'maj7')
     return c.strip()
@@ -68,7 +71,7 @@ def kit_chart(s):
     fw = {}
     for part in D.get('form') or []:
         for fb in (part.get('bars') or []) if isinstance(part, dict) else []:
-            if fb.get('w'): fw.setdefault(str(fb.get('n')), fb['w'])
+            if isinstance(fb, dict) and fb.get('w'): fw.setdefault(str(fb.get('n')), fb['w'])
     bars = []; last = None
     for b in T['bars']:
         chords = []; t = 0.0
@@ -138,12 +141,16 @@ def kf_chart(s, slug):
     meta = json.load(open(os.path.join(KF, slug, 'song.json'), encoding='utf-8'))
     k = (meta.get('key') or '').replace('♭', 'b').replace('♯', '#')
     bpm = re.search(r'about (\d+) a minute', s)
-    return dict(key=k or None, tonic=None, meter=4, bpm=int(bpm.group(1)) if bpm else None, bars=bars)
+    lens = [int(round(b['beats'])) for b in bars if b['beats']]
+    meter = 3 if lens and sum(1 for x in lens if x == 3) * 2 > len(lens) else 4
+    return dict(key=k or None, tonic=None, meter=meter, bpm=int(bpm.group(1)) if bpm else None, bars=bars)
 
-def chart(slug):
+def chart(slug, from_page=False):
+    """from_page: the chart of the piano page already on the shelf (for a correction to a few bars), not the guitar page's."""
     title, page, vmix, gtr, free, src = SONGS[slug]
-    ff = os.path.join(FF, slug, 'index.html')
-    if os.path.exists(ff): path = ff
+    ff = os.path.join(FF, FF_SLUG.get(slug, slug), 'index.html')
+    if from_page: path = None
+    elif os.path.exists(ff): path = ff
     elif slug == 'are-you-lonesome-tonight': path = os.path.join(SP, 'imp/lonesome/index.html')
     else: path = None
     C = None
@@ -155,9 +162,18 @@ def chart(slug):
         s = open(os.path.join(KF, slug, 'index.html'), encoding='utf-8').read()
         C = kf_chart(s, slug)
     v = VOICES.get(slug)
+    if v and not os.path.exists(v[0]): v = None
     old = [f for f in os.listdir(os.path.join(KF, slug)) if f.endswith('.mp3.locked')] if os.path.isdir(os.path.join(KF, slug)) else []
     C.update(slug=slug, title=title, words_free=free, source=src,
              voice=v[0] if v else None, guitar=v[1] if v else None, keep_locked=(old[0] if (old and not v) else None))
+    # words that are free and already on the piano page stay when the guitar page no longer prints them
+    kfp = os.path.join(KF, slug, 'index.html')
+    if free and path and not any(b.get('words') for b in C['bars']) and os.path.exists(kfp):
+        try:
+            K = kf_chart(open(kfp, encoding='utf-8').read(), slug)
+            if len(K['bars']) == len(C['bars']) and [b['label'] for b in K['bars']] == [str(b['label']) for b in C['bars']]:
+                for b, k in zip(C['bars'], K['bars']): b['words'] = k.get('words', '')
+        except Exception: pass
     if not C['key']:
         hd = re.search(r'([A-G][♭♯b#]?) (major|minor)', s)
         if hd: C['key'] = hd.group(1).replace('♭', 'b').replace('♯', '#') + ' ' + hd.group(2)

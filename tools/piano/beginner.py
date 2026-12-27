@@ -19,7 +19,7 @@ NAMES_FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
 NAMES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 KIND_PCS = {'': [0, 4, 7], 'maj7': [0, 4, 7, 11], '6': [0, 4, 7, 9], 'm': [0, 3, 7], 'm7': [0, 3, 7, 10], 'm6': [0, 3, 7, 9],
             '7': [0, 4, 7, 10], '7sus4': [0, 5, 7, 10], 'sus4': [0, 5, 7], 'm7b5': [0, 3, 6, 10], 'dim7': [0, 3, 6, 9]}
-GROUP = {'': 'M', 'maj7': 'M', '6': 'M', 'm': 'm', 'm7': 'm', 'm6': 'm', '7': '7', '7sus4': 's', 'sus4': 'M',
+GROUP = {'': 'M', 'maj7': 'M', '6': 'M', 'm': 'm', 'm7': 'm', 'm6': 'm', '7': '7', '7sus4': 's', 'sus4': 'S',
          'm7b5': 'h', 'dim7': 'o'}
 
 def root_name(name):
@@ -199,7 +199,8 @@ def reduce(C, vp=None, cap=CAP, log=None):
     # 1. one kind per root and family: the one that sits best under the voice, else the one most played
     groups = {}
     for s in S:
-        rn, kind = s['ch']; groups.setdefault(gkey(rn, kind), []).append(s)
+        rn, kind = s['ch']; groups.setdefault(gkey(rn, kind) + (s['region'],), []).append(s)
+    melroot = {}
     for g, ss in groups.items():
         kinds = {}
         for s in ss: kinds[s['ch'][1]] = kinds.get(s['ch'][1], 0) + s['beats']
@@ -213,7 +214,23 @@ def reduce(C, vp=None, cap=CAP, log=None):
         # keep to what the chart uses, plus the 6th for a major 7th (a sung root rubs the 7th)
         use = set(kinds) | ({'6'} if 'maj7' in kinds else set()) | ({'m7'} if 'm6' in kinds else set())
         best = max([k for k in cands if k in use], key=score)
+        # with no singer to go by: the home chord, and a major 7th where the tune sits on the root, is a 6th
+        # (a sung root rubs against the 7th); a plain triad stays a triad
+        if not sung.ok and g[1] == 'M' and best == 'maj7':
+            bars_ = {s['bar'] for s in ss}
+            mel = [C['bars'][b].get('mel') or [] for b in bars_]
+            withmel = [m for m in mel if m]
+            onroot = sum(1 for m in withmel if any(x and x[0] in 'ABCDEFG' and pc_of(x.replace('♭', 'b').replace('♯', '#')) == g[0] for x in m))
+            if (g[0] == kpc and not minor and not g[2]) or (withmel and onroot * 3 >= len(withmel)): best = '6'
         for s in ss: s['ch'] = (rn, best)
+    # a sus that the song resolves stays a chord of its own only when it is played a good deal; else it is the chord it resolves to
+    tot = {}
+    for s in S: tot[s['ch']] = tot.get(s['ch'], 0) + s['beats']
+    for c in [c for c in tot if c[1] == 'sus4']:
+        maj = [d for d in tot if pc_of(d[0]) == pc_of(c[0]) and GROUP[d[1]] == 'M']
+        if maj and tot[c] < 0.34 * (tot[c] + tot[maj[0]]):
+            for s in S:
+                if s['ch'] == c: s['ch'] = maj[0]
     by_root = {}
     for s in S: by_root.setdefault(pc_of(s['ch'][0]), {}).setdefault(s['ch'], 0); by_root[pc_of(s['ch'][0])][s['ch']] += s['beats']
     for r, d in by_root.items():
@@ -250,7 +267,7 @@ def reduce(C, vp=None, cap=CAP, log=None):
         if pw[0] < 2 and len(v) <= 6: break
         others_all = [c for c in v if c != w]
         wp = pcs_of(*w); wr = pc_of(w[0])
-        changed = False; plan = []
+        changed = False; plan = []; worst = -99.0
         for i, s in enumerate(S):
             if s['ch'] != w: continue
             prev = next((S[j]['ch'] for j in range(i - 1, -1, -1) if S[j]['ch'] != w), None)
@@ -259,6 +276,12 @@ def reduce(C, vp=None, cap=CAP, log=None):
                 cp = pcs_of(*c); cr = pc_of(c[0])
                 share = len(cp & wp)
                 x = -1.6 * share - 0.9 * fit(cp, s['sung']) / max(0.3, s['t1'] - s['t0'])
+                if share <= 1: x += 3.0
+                if cr == wr:                                                       # the same root: good, unless major and minor are swapped
+                    w3 = ((wr + 3) % 12 in wp, (wr + 4) % 12 in wp); c3 = ((cr + 3) % 12 in cp, (cr + 4) % 12 in cp)
+                    x += 2.5 if (w3[0] != c3[0] and w3[1] != c3[1]) else -2.0
+                if w[1] in ('7', '7sus4') and c[1] in ('7', '7sus4') and (cr - wr) % 12 == 6: x -= 3.0     # a tritone substitute: the dominant it stands for
+                if GROUP[w[1]] in ('m', 'h') and c[1] in ('7', '7sus4') and (wr - cr) % 12 == 7: x -= 2.0  # a ii before its V: the V
                 if c == prev: x -= 1.2
                 if c == nxt: x -= 0.6
                 to_next = nxt is not None and c[1] in ('7', '7sus4') and (cr - pc_of(nxt[0])) % 12 == 7
@@ -272,7 +295,10 @@ def reduce(C, vp=None, cap=CAP, log=None):
             here = {x['ch'] for x in S if x['region'] == s['region']}
             others = [c for c in others_all if c in here] or others_all
             best = min(others, key=cost)
-            plan.append((s, best))
+            plan.append((s, best)); worst = max(worst, cost(best))
+        # nothing in the song can stand for it (no chord shares two of its notes): it stays, up to two over the count
+        if worst > -2.0 and len(v) <= cap + 2 and (pw[0] == 2 or v[w] >= 4):
+            protect.add(w); continue
         # a passing chord stays when nothing else sits as well under what is sung there
         if pw[0] < 2:
             dur = lambda s: max(0.3, s['t1'] - s['t0'])
@@ -288,6 +314,7 @@ def reduce(C, vp=None, cap=CAP, log=None):
 # by hand, where the guitar page's chart is a transcription that wanders: the plain chord in the key
 OVERRIDE = {
  'the-christmas-song': {'Cm6': 'Cm7', 'C6': 'C7', 'Fmaj7': 'F7', 'F': 'F7'},
+ 'it-had-to-be-you': {'E7': 'Bb7'},          # the guitar's E7 stands for B♭7, which the song has anyway
 }
 
 # whole bars by hand: {bar label: [chord for each half bar]}
@@ -296,8 +323,40 @@ OVERRIDE_BARS = {
  'i-wonder-whos-kissing-her-now': {'1.24': ['Fm6', 'Fm6'], '2.24': ['Fm6', 'Fm6']},   # Dean holds D on "won-der if": Fm6 has it, Fm7's E♭ rubs
  # 17 Nov: he holds C♯ over D minor (D minor major 7 on the guitar page), and D over E♭ minor after the key change: the
  # minor 7th the beginner chart had put there (C, D♭) sat a half step from his note. The plain minor chord has no 7th.
+ 'it-had-to-be-you': {'15': ['Bbm7', 'F7'], '47': ['Bbm7', 'F7']},       # F7 into B♭ minor, as the song has it
  'cloudy': {'18': ['D#m7', 'Dm'], '34': ['D#m7', 'Dm'], '56': ['Em', 'Ebm'], '64': ['Em', 'Ebm']},
 }
+
+# Bars corrected by hand on a page already on the shelf (build.py SLUG --from-page): {bar index from 0: [chord for each half bar]}.
+# 26 December 2026: every page was checked against its guitar page; these bars had a chord that wasn't the song's
+# (a major chord where the song has the minor, a sus that never resolved, a relative-major part played on the minor).
+FIXES = {
+ 'cloudy': {45: ['G#7', 'G#7']},
+ 'dormir-contigo': {3: ['Bm7', 'C#7'], 22: ['Bm7', 'C#7']},
+ 'everything-happens-to-me': {21: ['C#m7', 'F#m7'], 24: ['D#7', 'D#7'], 25: ['G#maj7', 'C#7'], 56: ['D#7', 'D#7'], 57: ['G#maj7', 'C#7']},
+ 'i-cant-get-started': {6: ['C#7', 'F#m7'], 14: ['C#7', 'Fmaj7']},
+ 'i-wonder-whos-kissing-her-now': {21: ['G7', 'G7']},
+ 'in-over-my-head': {35: ['B', 'B'], 39: ['B', 'B'], 61: ['B', 'B'], 65: ['B', 'B']},
+ 'isnt-it-romantic': {65: ['Bbmaj7', 'Bbmaj7']},
+ 'ive-never-been-in-love-before': {1: ['Bb7', 'Bb7'], 6: ['Eb7', 'Eb7'], 17: ['Bbm7', 'Bbm7'], 33: ['Ebm7', 'Ebm7'], 34: ['Eb7', 'Eb7'], 61: ['Eb7', 'Eb7'], 67: ['Ab6', 'Eb7'], 68: ['Fm7', 'Cm7'], 69: ['Bbm7', 'Ab6'], 70: ['Bbm7', 'Eb7'], 72: ['Bbm7', 'C7'], 73: ['Fm7', 'Bbm7'], 74: ['Eb7', 'Eb7'], 75: ['Ab6', 'Ab6'], 76: ['Ab6', 'Ab6'], 77: ['Ab6', 'Ab6'], 79: ['Bbm7', 'Bbm7'], 81: ['Ebm7', 'Ebm7'], 82: ['Eb7', 'Eb7'], 109: ['Ebm7', 'Ebm7'], 116: ['Bbm7', 'Bbm7']},
+ 'my-one-and-only-love': {35: ['Dm7', 'G7']},
+ 'no-me-platiques-mas': {29: ['Cm7', 'Cm7'], 53: ['Cm7', 'Cm7']},
+ 'ochi-chyornye': {54: ['B7'], 71: ['C'], 72: ['C'], 73: ['F'], 74: ['F'], 75: ['C'], 76: ['G7'], 77: ['C']},
+ 'propuesta': {14: ['D'], 23: ['E7', 'E7']},
+ 'somos-novios': {3: ['Cmaj7', 'Cm6'], 35: ['E7', 'E7'], 53: ['E7', 'E7']},
+ 'thats-all': {6: ['Abmaj7', 'G7'], 14: ['Abmaj7', 'G7'], 20: ['Ab7', 'Ab7'], 22: ['Ab7', 'Ab7'], 37: ['Ab7', 'Ab7'], 39: ['Ab7', 'Ab7'], 40: ['Dbmaj7', 'G7']},
+ 'the-very-thought-of-you': {7: ['E6'], 8: ['E6'], 68: ['F#7']},
+ 'viva-la-vida': {3: ['C#m7', 'B'], 7: ['C#m7', 'B'], 11: ['C#m7', 'B'], 15: ['C#m7', 'B'], 19: ['C#m7', 'B'], 23: ['C#m7', 'B'], 27: ['C#m7', 'B'], 31: ['C#m7', 'B'], 35: ['C#m7', 'B'], 39: ['C#m7', 'B'], 43: ['C#m7', 'B'], 48: ['C#m7', 'B'], 52: ['C#m7', 'B'], 56: ['C#m7', 'B'], 60: ['C#m7', 'B'], 64: ['C#m7', 'B'], 68: ['C#m7', 'B'], 72: ['C#m7', 'B'], 76: ['C#m7', 'B'], 80: ['C#m7', 'B'], 84: ['C#m7', 'B'], 106: ['C#m7', 'B'], 110: ['C#m7', 'B'], 114: ['C#m7', 'B'], 118: ['C#m7', 'B'], 124: ['C#m7', 'B'], 132: ['C#m7', 'B'], 140: ['C#m7', 'B'], 144: ['C#m7', 'B'], 148: ['C#m7', 'B'], 152: ['C#m7', 'B']},
+ 'what-a-difference-a-day-made': {0: ['Em7', 'Gm6'], 1: ['Bm7', 'Bm7'], 2: ['Em7', 'Em7'], 4: ['A7', 'A7'], 10: ['Gm6', 'A7'], 12: ['Dmaj7', 'Dmaj7'], 20: ['A7', 'A7'], 21: ['Em7', 'Em7'], 22: ['Em7', 'A7'], 26: ['Gm6', 'A7'], 27: ['Dmaj7', 'Dmaj7'], 35: ['Dmaj7', 'Dmaj7'], 41: ['Em7', 'Gm6'], 44: ['Dmaj7', 'Dmaj7'], 53: ['Fm7', 'Fm7'], 54: ['Fm7', 'Bb7'], 67: ['Eb6', 'Eb6'], 68: ['Fm7', 'Bb7'], 70: ['Fm7', 'Fm7'], 71: ['Eb6', 'Eb6'], 72: ['Abm6', 'Bb7']},
+ 'youd-be-so-nice-to-come-home-to': {31: ['E7', 'Am7'], 99: ['Cm', 'Cm'], 100: ['Cm', 'Cm'], 101: ['Cm', 'Cm']},
+ 'youll-never-know': {12: ['Eb7', 'Eb7']},
+}
+
+def fix(slug, S):
+    for bi, chs in FIXES.get(slug, {}).items():
+        ss = [s for s in S if s['bar'] == int(bi)]
+        for s, c in zip(ss, chs): s['ch'] = plain(c)
+    return S
 
 def override(slug, S, C=None):
     m = OVERRIDE.get(slug, {})

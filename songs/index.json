@@ -1,7 +1,25 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-27T05:27:43Z",
+ "generatedAt": "2026-12-27T06:03:07Z",
  "songs": [
+  {
+   "id": "j-w-dick-1897-rag",
+   "page": "songs/j-w-dick-1897-rag/",
+   "title": "1897 Rag (J. W. Dick)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "C major"
+  },
+  {
+   "id": "paul-dresser-1898-lullaby",
+   "page": "songs/paul-dresser-1898-lullaby/",
+   "title": "1898 Lullaby (Paul Dresser)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:05Z",
+   "key": "F major"
+  },
   {
    "id": "are-you-lonesome-tonight",
    "page": "songs/are-you-lonesome-tonight/",
@@ -21,6 +39,15 @@
    "key": "A major"
   },
   {
+   "id": "brucio-di-te",
+   "page": "songs/brucio-di-te/",
+   "title": "Brucio di te",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:02:59Z",
+   "key": "A minor"
+  },
+  {
    "id": "but-not-for-me",
    "page": "songs/but-not-for-me/",
    "title": "But Not for Me",
@@ -28,6 +55,33 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:13Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "caccini-amarilli-mia-bella",
+   "page": "songs/caccini-amarilli-mia-bella/",
+   "title": "Caccini – Amarilli, mia bella",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "E minor"
+  },
+  {
+   "id": "cesti-si-mantiene-il-mio-amor",
+   "page": "songs/cesti-si-mantiene-il-mio-amor/",
+   "title": "Cesti – Si mantiene il mio amor",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "B minor"
+  },
+  {
+   "id": "close-to-you",
+   "page": "songs/close-to-you/",
+   "title": "Close to You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "C major, then D♭ major"
   },
   {
    "id": "cloudy",
@@ -75,6 +129,15 @@
    "key": "A minor"
   },
   {
+   "id": "fly-me-to-the-moon",
+   "page": "songs/fly-me-to-the-moon/",
+   "title": "Fly Me to the Moon",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "A minor"
+  },
+  {
    "id": "for-all-we-know",
    "page": "songs/for-all-we-know/",
    "title": "For All We Know",
@@ -84,6 +147,15 @@
    "key": "D♭ major"
   },
   {
+   "id": "from-the-heart-of-me",
+   "page": "songs/from-the-heart-of-me/",
+   "title": "From the Heart of Me",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "D major"
+  },
+  {
    "id": "glinka-ya-pomnyu",
    "page": "songs/glinka-ya-pomnyu/",
    "title": "Glinka – Я помню чудное мгновенье",
@@ -91,6 +163,33 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:06Z",
    "key": "E♭ major"
+  },
+  {
+   "id": "gluck-o-del-mio-dolce-ardor",
+   "page": "songs/gluck-o-del-mio-dolce-ardor/",
+   "title": "Gluck – O del mio dolce ardor",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "C minor"
+  },
+  {
+   "id": "god-only-knows",
+   "page": "songs/god-only-knows/",
+   "title": "God Only Knows",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "B♭ major"
+  },
+  {
+   "id": "have-your-way",
+   "page": "songs/have-your-way/",
+   "title": "Have Your Way",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "F major"
   },
   {
    "id": "how-deep-is-the-ocean",
@@ -120,6 +219,24 @@
    "key": "E major"
   },
   {
+   "id": "i-dont-want-to-set-the-world-on-fire",
+   "page": "songs/i-dont-want-to-set-the-world-on-fire/",
+   "title": "I Don’t Want to Set the World on Fire",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "D major"
+  },
+  {
+   "id": "i-fall-in-love-too-easily",
+   "page": "songs/i-fall-in-love-too-easily/",
+   "title": "I Fall In Love Too Easily",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "B♭ major"
+  },
+  {
    "id": "i-get-along-without-you-very-well",
    "page": "songs/i-get-along-without-you-very-well/",
    "title": "I Get Along Without You Very Well",
@@ -127,6 +244,24 @@
    "instrument": "piano",
    "addedAt": "2026-11-28T06:03:31Z",
    "key": "A♭ major"
+  },
+  {
+   "id": "i-just-want-to-be-your-everything",
+   "page": "songs/i-just-want-to-be-your-everything/",
+   "title": "I Just Want to Be Your Everything",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "C major"
+  },
+  {
+   "id": "i-only-have-eyes-for-you",
+   "page": "songs/i-only-have-eyes-for-you/",
+   "title": "I Only Have Eyes for You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "A major"
   },
   {
    "id": "i-wish-you-love",
@@ -145,6 +280,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:20Z",
    "key": "E♭ major"
+  },
+  {
+   "id": "if-i-ever-lose-this-heaven",
+   "page": "songs/if-i-ever-lose-this-heaven/",
+   "title": "If I Ever Lose This Heaven",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "B minor"
   },
   {
    "id": "in-over-my-head",
@@ -183,6 +327,24 @@
    "key": "F major"
   },
   {
+   "id": "it-must-have-been-the-roses",
+   "page": "songs/it-must-have-been-the-roses/",
+   "title": "It Must Have Been the Roses",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "F major"
+  },
+  {
+   "id": "it-was-almost-like-a-song",
+   "page": "songs/it-was-almost-like-a-song/",
+   "title": "It Was Almost Like a Song",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "B major"
+  },
+  {
    "id": "ill-be-seeing-you",
    "page": "songs/ill-be-seeing-you/",
    "title": "I’ll Be Seeing You",
@@ -190,6 +352,33 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:06Z",
    "key": "D♭ major"
+  },
+  {
+   "id": "ill-get-by",
+   "page": "songs/ill-get-by/",
+   "title": "I’ll Get By",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "B♭ major"
+  },
+  {
+   "id": "im-in-the-mood-for-love",
+   "page": "songs/im-in-the-mood-for-love/",
+   "title": "I’m in the Mood for Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "D major"
+  },
+  {
+   "id": "ive-been-there",
+   "page": "songs/ive-been-there/",
+   "title": "I’ve Been There",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:02Z",
+   "key": "A♭ major, then A"
   },
   {
    "id": "ive-got-a-crush-on-you",
@@ -201,6 +390,15 @@
    "key": "F major"
   },
   {
+   "id": "ive-got-my-love-to-keep-me-warm",
+   "page": "songs/ive-got-my-love-to-keep-me-warm/",
+   "title": "I’ve Got My Love to Keep Me Warm",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "ive-never-been-in-love-before",
    "page": "songs/ive-never-been-in-love-before/",
    "title": "I’ve Never Been in Love Before",
@@ -208,6 +406,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:11Z",
    "key": "A♭ major"
+  },
+  {
+   "id": "just-in-time",
+   "page": "songs/just-in-time/",
+   "title": "Just in Time",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "E♭ major"
   },
   {
    "id": "llegar-a-viejo",
@@ -219,6 +426,24 @@
    "key": "E major"
   },
   {
+   "id": "long-ago-and-far-away",
+   "page": "songs/long-ago-and-far-away/",
+   "title": "Long Ago (and Far Away)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "E♭ major"
+  },
+  {
+   "id": "love-comes-to-everyone",
+   "page": "songs/love-comes-to-everyone/",
+   "title": "Love Comes to Everyone",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "G major"
+  },
+  {
    "id": "love-me-tender",
    "page": "songs/love-me-tender/",
    "title": "Love Me Tender",
@@ -226,6 +451,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:25Z",
    "key": "D major"
+  },
+  {
+   "id": "maria",
+   "page": "songs/maria/",
+   "title": "Maria",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "F minor"
   },
   {
    "id": "misty",
@@ -237,6 +471,51 @@
    "key": "B major"
   },
   {
+   "id": "monteverdi-lamento-della-ninfa",
+   "page": "songs/monteverdi-lamento-della-ninfa/",
+   "title": "Monteverdi – Lamento della Ninfa",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "G minor"
+  },
+  {
+   "id": "moonglow",
+   "page": "songs/moonglow/",
+   "title": "Moonglow",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "F major"
+  },
+  {
+   "id": "deh-vieni-alla-finestra",
+   "page": "songs/deh-vieni-alla-finestra/",
+   "title": "Mozart – Deh vieni alla finestra",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:00Z",
+   "key": "D major"
+  },
+  {
+   "id": "my-funny-valentine",
+   "page": "songs/my-funny-valentine/",
+   "title": "My Funny Valentine",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "D minor"
+  },
+  {
+   "id": "my-love",
+   "page": "songs/my-love/",
+   "title": "My Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "B♭ major"
+  },
+  {
    "id": "my-one-and-only-love",
    "page": "songs/my-one-and-only-love/",
    "title": "My One and Only Love",
@@ -246,6 +525,15 @@
    "key": "C major"
   },
   {
+   "id": "night-and-day",
+   "page": "songs/night-and-day/",
+   "title": "Night and Day",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "D major"
+  },
+  {
    "id": "no-me-platiques-mas",
    "page": "songs/no-me-platiques-mas/",
    "title": "No me platiques más",
@@ -253,6 +541,24 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:05Z",
    "key": "G major"
+  },
+  {
+   "id": "nothings-gonna-change-my-love-for-you",
+   "page": "songs/nothings-gonna-change-my-love-for-you/",
+   "title": "Nothing’s Gonna Change My Love for You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "A major, then B♭ major"
+  },
+  {
+   "id": "our-love-is-here-to-stay",
+   "page": "songs/our-love-is-here-to-stay/",
+   "title": "Our Love Is Here to Stay",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:05Z",
+   "key": "F major"
   },
   {
    "id": "propuesta",
@@ -282,6 +588,33 @@
    "key": "A major"
   },
   {
+   "id": "someday-my-prince-will-come",
+   "page": "songs/someday-my-prince-will-come/",
+   "title": "Someday My Prince Will Come",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:05Z",
+   "key": "D major"
+  },
+  {
+   "id": "someone-to-watch-over-me",
+   "page": "songs/someone-to-watch-over-me/",
+   "title": "Someone to Watch Over Me",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "B♭ major"
+  },
+  {
+   "id": "something-stupid",
+   "page": "songs/something-stupid/",
+   "title": "Something Stupid",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "E major"
+  },
+  {
    "id": "somos-novios",
    "page": "songs/somos-novios/",
    "title": "Somos novios",
@@ -289,6 +622,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:05Z",
    "key": "G major"
+  },
+  {
+   "id": "that-old-feeling",
+   "page": "songs/that-old-feeling/",
+   "title": "That Old Feeling",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "D major"
   },
   {
    "id": "thats-all",
@@ -309,6 +651,15 @@
    "key": "B♭ major"
   },
   {
+   "id": "the-nearness-of-you",
+   "page": "songs/the-nearness-of-you/",
+   "title": "The Nearness of You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "C major"
+  },
+  {
    "id": "the-very-thought-of-you",
    "page": "songs/the-very-thought-of-you/",
    "title": "The Very Thought of You",
@@ -316,6 +667,33 @@
    "instrument": "piano",
    "addedAt": "2026-11-28T05:28:19Z",
    "key": "A♭ major"
+  },
+  {
+   "id": "there-will-never-be-another-you",
+   "page": "songs/there-will-never-be-another-you/",
+   "title": "There Will Never Be Another You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "D♭ major"
+  },
+  {
+   "id": "till-there-was-you",
+   "page": "songs/till-there-was-you/",
+   "title": "Till There Was You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "C major"
+  },
+  {
+   "id": "time-after-time",
+   "page": "songs/time-after-time/",
+   "title": "Time After Time",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:06Z",
+   "key": "B major"
   },
   {
    "id": "viva-la-vida",
@@ -327,6 +705,15 @@
    "key": "E major"
   },
   {
+   "id": "we-three",
+   "page": "songs/we-three/",
+   "title": "We Three (My Echo, My Shadow and Me)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "F major"
+  },
+  {
    "id": "what-a-difference-a-day-made",
    "page": "songs/what-a-difference-a-day-made/",
    "title": "What a Diff’rence a Day Made",
@@ -334,6 +721,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:20Z",
    "key": "D major"
+  },
+  {
+   "id": "when-your-lover-has-gone",
+   "page": "songs/when-your-lover-has-gone/",
+   "title": "When Your Lover Has Gone",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "D♭ major"
   },
   {
    "id": "where-or-when",
@@ -381,6 +777,42 @@
    "key": "C major"
   },
   {
+   "id": "gorod-vlyublyonnyh-lyudey",
+   "page": "songs/gorod-vlyublyonnyh-lyudey/",
+   "title": "Город влюблённых людей",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:01Z",
+   "key": "F minor"
+  },
+  {
+   "id": "kak-molody-my-byli",
+   "page": "songs/kak-molody-my-byli/",
+   "title": "Как молоды мы были",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "F minor"
+  },
+  {
+   "id": "mne-tebya-uzhe-ne-nado",
+   "page": "songs/mne-tebya-uzhe-ne-nado/",
+   "title": "Мне тебя уже не надо",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:03Z",
+   "key": "D minor"
+  },
+  {
+   "id": "obeshchaniya-proshcheniya-i-proshchaniya",
+   "page": "songs/obeshchaniya-proshcheniya-i-proshchaniya/",
+   "title": "Обещания, прощения и прощания",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:04Z",
+   "key": "G (verses in G minor, refrains in G major)"
+  },
+  {
    "id": "ochi-chyornye",
    "page": "songs/ochi-chyornye/",
    "title": "Очи чёрные (Dark Eyes)",
@@ -390,6 +822,42 @@
    "key": "A minor"
   },
   {
+   "id": "ochi-chyornye-gm",
+   "page": "songs/ochi-chyornye-gm/",
+   "title": "Очи чёрные (in G minor)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:05Z",
+   "key": "G minor"
+  },
+  {
+   "id": "prihodite-v-moy-dom",
+   "page": "songs/prihodite-v-moy-dom/",
+   "title": "Приходите в мой дом",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:05Z",
+   "key": "E minor, then F minor, then F sharp minor"
+  },
+  {
+   "id": "ty-mama",
+   "page": "songs/ty-mama/",
+   "title": "Ты мама",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "B♭ major"
+  },
+  {
+   "id": "u-tvoego-okna",
+   "page": "songs/u-tvoego-okna/",
+   "title": "У твоего окна",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "B major and G sharp minor"
+  },
+  {
    "id": "ya-vas-lyubil",
    "page": "songs/ya-vas-lyubil/",
    "title": "Я вас любил",
@@ -397,6 +865,24 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:23Z",
    "key": "G major"
+  },
+  {
+   "id": "ya-vas-lyubil-e",
+   "page": "songs/ya-vas-lyubil-e/",
+   "title": "Я вас любил (in E)",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "E major"
+  },
+  {
+   "id": "ya-vas-lyublyu",
+   "page": "songs/ya-vas-lyublyu/",
+   "title": "Я Вас люблю",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-27T06:03:07Z",
+   "key": "E major"
   }
  ]
 }

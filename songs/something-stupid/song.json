@@ -1,0 +1,11 @@
+{
+ "title": "Something Stupid",
+ "kind": "arrangement",
+ "instrument": "piano",
+ "files": [
+  "index.html",
+  "something-stupid-piano.mp3"
+ ],
+ "key": "E major",
+ "addedAt": "2026-12-27T06:03:06Z"
+}

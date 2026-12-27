@@ -90,7 +90,7 @@ def run(slug, audio=True, from_page=False):
     if from_page:                               # the page's own chart, with only the bars corrected by hand changed
         S = beginner.slots(C); beginner.fix(slug, S)
     else:
-        S = beginner.reduce(C, vp, log=log); beginner.override(slug, S, C)
+        S = beginner.reduce(C, vp, log=log); beginner.override(slug, S, C); beginner.fix(slug, S)
     C = beginner.to_chart(C, S)
     sung = beginner.Sung(vp) if vp is not None else None
     ar = arrange.Arranger(C)

@@ -196,6 +196,10 @@ def reduce(C, vp=None, cap=CAP, log=None):
         region.append(reg)
     for s, r in zip(S, region): s['region'] = r
     if any(region): cap = cap + 3
+    else:                                       # the key line names more than one key ("C major, then D♭ major")
+        kl = C.get('key') or ''
+        extra = kl.count('then') + kl.count(' and ') + kl.count('/') + (1 if '(' in kl else 0)
+        if extra: cap = cap + (3 if extra == 1 else 5)
     # 1. one kind per root and family: the one that sits best under the voice, else the one most played
     groups = {}
     for s in S:
@@ -350,6 +354,25 @@ FIXES = {
  'what-a-difference-a-day-made': {0: ['Em7', 'Gm6'], 1: ['Bm7', 'Bm7'], 2: ['Em7', 'Em7'], 4: ['A7', 'A7'], 10: ['Gm6', 'A7'], 12: ['Dmaj7', 'Dmaj7'], 20: ['A7', 'A7'], 21: ['Em7', 'Em7'], 22: ['Em7', 'A7'], 26: ['Gm6', 'A7'], 27: ['Dmaj7', 'Dmaj7'], 35: ['Dmaj7', 'Dmaj7'], 41: ['Em7', 'Gm6'], 44: ['Dmaj7', 'Dmaj7'], 53: ['Fm7', 'Fm7'], 54: ['Fm7', 'Bb7'], 67: ['Eb6', 'Eb6'], 68: ['Fm7', 'Bb7'], 70: ['Fm7', 'Fm7'], 71: ['Eb6', 'Eb6'], 72: ['Abm6', 'Bb7']},
  'youd-be-so-nice-to-come-home-to': {31: ['E7', 'Am7'], 99: ['Cm', 'Cm'], 100: ['Cm', 'Cm'], 101: ['Cm', 'Cm']},
  'youll-never-know': {12: ['Eb7', 'Eb7']},
+ # the songs added on 26 December 2026: where the count of chords had folded a chord into one that isn't the song's
+ 'fly-me-to-the-moon': {52: ['Cmaj7', 'Cmaj7']},
+ 'gorod-vlyublyonnyh-lyudey': {95: ['Eb7sus4', 'Fm']},
+ 'i-dont-want-to-set-the-world-on-fire': {10: ['B7', 'B7']},
+ 'i-just-want-to-be-your-everything': {0: ['Ab', 'Bb'], 58: ['Ab', 'Bb']},
+ 'it-was-almost-like-a-song': {33: ['C#7', 'C#7']},
+ 'ive-been-there': {43: ['F7', 'F7']},
+ 'j-w-dick-1897-rag': {2: ['A7', 'A7'], 5: ['C', 'A7'], 42: ['A7', 'A7']},
+ 'moonglow': {20: ['F6', 'F6'], 54: ['F6', 'F6']},
+ 'night-and-day': {90: ['Gm7', 'Gm7'], 112: ['Gm7', 'Gm7'], 114: ['Bbmaj7', 'Gm7']},
+ 'nothings-gonna-change-my-love-for-you': {5: ['F#m7', 'E'], 9: ['F#m7', 'E'], 27: ['F#m7', 'E'], 31: ['F#m7', 'E'], 13: ['A', 'D6'], 35: ['A', 'D6'], 48: ['D7', 'Gm'], 56: ['D7', 'Gm'], 60: ['D7', 'Gm'], 64: ['D7', 'Gm']},
+ 'that-old-feeling': {45: ['G#7', 'G#7'], 46: ['G#7', 'E7'], 64: ['Gm6', 'Gm6']},
+ 'the-nearness-of-you': {30: ['Dm7', 'Dm7'], 36: ['Dm7', 'G7'], 51: ['Dm7', 'G7']},
+ 'there-will-never-be-another-you': {15: ['Bbm7', 'Bbm7'], 47: ['Bbm7', 'Bbm7']},
+ 'ty-mama': {42: ['Ebm', 'Bb']},
+ 'u-tvoego-okna': {123: ['Em6', 'Em6']},
+ 'ya-vas-lyublyu': {17: ['F#m7'], 37: ['F#m7'], 23: ['E6'], 43: ['E6'], 29: ['C#maj7'], 49: ['C#maj7'], 32: ['A7'], 52: ['A7']},
+ 'my-love': {57: ['Bb', 'D7']},
+ 'close-to-you': {23: ['Esus4', 'A']},
 }
 
 def fix(slug, S):

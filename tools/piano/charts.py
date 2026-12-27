@@ -51,6 +51,67 @@ SONGS = {
  'ochi-chyornye': ('Очи чёрные (Dark Eyes)', FF + '/ochi-chyornye', 'oci-voice.mp3', 'oci-guitar.mp3', True, 'https://claude.ai/artifact/Dtod3AhL34hbdMYfsuDcQG'),
 }
 
+# Added 26 December 2026 from the guitar pages on the Fret Finder shelf, piano track only (no singer's mix at hand).
+# slug: (title, words shown). Words are shown for songs out of copyright, and where the guitar page prints only
+# first-word cues in the open; for every other song the page shows no words.
+MORE = {
+ 'brucio-di-te': ('Brucio di te', False),
+ 'caccini-amarilli-mia-bella': ('Caccini – Amarilli, mia bella', True),
+ 'cesti-si-mantiene-il-mio-amor': ('Cesti – Si mantiene il mio amor', True),
+ 'close-to-you': ('Close to You', False),
+ 'deh-vieni-alla-finestra': ('Mozart – Deh vieni alla finestra', True),
+ 'fly-me-to-the-moon': ('Fly Me to the Moon', False),
+ 'from-the-heart-of-me': ('From the Heart of Me', False),
+ 'gluck-o-del-mio-dolce-ardor': ('Gluck – O del mio dolce ardor', True),
+ 'god-only-knows': ('God Only Knows', False),
+ 'gorod-vlyublyonnyh-lyudey': ('Город влюблённых людей', False),
+ 'have-your-way': ('Have Your Way', False),
+ 'i-dont-want-to-set-the-world-on-fire': ('I Don’t Want to Set the World on Fire', False),
+ 'i-fall-in-love-too-easily': ('I Fall In Love Too Easily', False),
+ 'i-just-want-to-be-your-everything': ('I Just Want to Be Your Everything', False),
+ 'i-only-have-eyes-for-you': ('I Only Have Eyes for You', False),
+ 'if-i-ever-lose-this-heaven': ('If I Ever Lose This Heaven', False),
+ 'ill-get-by': ('I’ll Get By', True),
+ 'im-in-the-mood-for-love': ('I’m in the Mood for Love', False),
+ 'it-must-have-been-the-roses': ('It Must Have Been the Roses', False),
+ 'it-was-almost-like-a-song': ('It Was Almost Like a Song', False),
+ 'ive-been-there': ('I’ve Been There', False),
+ 'ive-got-my-love-to-keep-me-warm': ('I’ve Got My Love to Keep Me Warm', True),
+ 'j-w-dick-1897-rag': ('1897 Rag (J. W. Dick)', True),
+ 'just-in-time': ('Just in Time', False),
+ 'kak-molody-my-byli': ('Как молоды мы были', False),
+ 'long-ago-and-far-away': ('Long Ago (and Far Away)', False),
+ 'love-comes-to-everyone': ('Love Comes to Everyone', False),
+ 'maria': ('Maria', False),
+ 'mne-tebya-uzhe-ne-nado': ('Мне тебя уже не надо', True),
+ 'monteverdi-lamento-della-ninfa': ('Monteverdi – Lamento della Ninfa', True),
+ 'moonglow': ('Moonglow', False),
+ 'my-funny-valentine': ('My Funny Valentine', False),
+ 'my-love': ('My Love', False),
+ 'night-and-day': ('Night and Day', False),
+ 'nothings-gonna-change-my-love-for-you': ('Nothing’s Gonna Change My Love for You', False),
+ 'obeshchaniya-proshcheniya-i-proshchaniya': ('Обещания, прощения и прощания', False),
+ 'ochi-chyornye-gm': ('Очи чёрные (in G minor)', True),
+ 'our-love-is-here-to-stay': ('Our Love Is Here to Stay', False),
+ 'paul-dresser-1898-lullaby': ('1898 Lullaby (Paul Dresser)', True),
+ 'prihodite-v-moy-dom': ('Приходите в мой дом', True),
+ 'someday-my-prince-will-come': ('Someday My Prince Will Come', False),
+ 'someone-to-watch-over-me': ('Someone to Watch Over Me', True),
+ 'something-stupid': ('Something Stupid', False),
+ 'that-old-feeling': ('That Old Feeling', False),
+ 'the-nearness-of-you': ('The Nearness of You', False),
+ 'there-will-never-be-another-you': ('There Will Never Be Another You', False),
+ 'till-there-was-you': ('Till There Was You', False),
+ 'time-after-time': ('Time After Time', False),
+ 'ty-mama': ('Ты мама', False),
+ 'u-tvoego-okna': ('У твоего окна', True),
+ 'we-three': ('We Three (My Echo, My Shadow and Me)', False),
+ 'when-your-lover-has-gone': ('When Your Lover Has Gone', False),
+ 'ya-vas-lyubil-e': ('Я вас любил (in E)', True),
+ 'ya-vas-lyublyu': ('Я Вас люблю', False),
+}
+for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
+
 # songs whose folder on the Fret Finder shelf has another name
 FF_SLUG = {'glinka-ya-pomnyu': 'glinka-ya-pomnyu-chudnoe-mgnovenye'}
 
@@ -92,7 +153,7 @@ def kit_chart(s):
                 elif last: chords.append(dict(c=last, beats=d, at=t))
             t += d
         if chords: last = chords[-1]['c']
-        bars.append(dict(label=b['label'], sec=b.get('sec', ''), start=b.get('start'), chords=chords, beats=t,
+        bars.append(dict(label=str(b['label']), sec=b.get('sec', ''), start=b.get('start'), chords=chords, beats=t,
                          voc=b.get('voc', ''), mel=mel.get(str(b['label']), []), words=b.get('w') or fw.get(str(b['label']), '')))
     return dict(key=song.get('key'), tonic=song.get('tonic'), meter=song.get('meter', 4), bpm=song.get('bpm'), bars=bars)
 
@@ -103,16 +164,22 @@ def pt_chart(s):
         get = lambda b: (str(b.get('n')), b.get('part', ''), b.get('start'))
     else:
         P = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', s, re.S).group(1))
-        src = P['bars']; bpm = P.get('bpm')
+        if 'bars' not in P:                     # a page laid out in sections, each with its bars
+            src = [dict(b, sec=sec.get('name', '')) for sec in P['sections'] for b in sec['bars']]
+            key = next((f[1] for f in P.get('facts', []) if f[0] == 'Key'), None)
+            tm = next((re.search(r'=\s*(\d+)', f[1]) for f in P.get('facts', []) if f[0] == 'Tempo'), None)
+            bpm = int(tm.group(1)) if tm else None
+        else:
+            src = P['bars']; bpm = P.get('bpm')
         get = lambda b: (str(b.get('n')), b.get('sec', ''), b.get('t'))
-    bars = []
+    bars = []; key = locals().get('key')
     for b in src:
         n, sec, st = get(b); t = 0.0; ch = []
         words = ' '.join(w for sg in b['segs'] for w in (sg.get('w') or []))
         for sg in b['segs']:
             ch.append(dict(c=norm(sg['c']), beats=float(sg['beats']), at=t)); t += float(sg['beats'])
         bars.append(dict(label=n, sec=sec, start=st, chords=ch, beats=t, voc='', mel=[], words=words))
-    return dict(key=None, tonic=None, meter=None, bpm=bpm, bars=bars)
+    return dict(key=key.replace('♭', 'b').replace('♯', '#') if key else None, tonic=None, meter=None, bpm=bpm, bars=bars)
 
 # Where the sources are now: the guitar pages on the Fret Finder shelf, and the singer's mixes kept in this
 # session's working folder. Songs whose mix isn't here keep the singer's track they have on the shelf.

@@ -129,7 +129,88 @@
     document.head.appendChild(s);
   }
 
-  window.kfPractice = { kb: kb, span: span, style: style, today: today, speedOf: speedOf, playedOf: playedOf, whenText: whenText, songPath: songPath, getJSON: getJSON, put: put };
+  /* ---------- The same progress on every device ----------
+     What he has played and which shapes he knows used to stay on the device they happened on. They are now also kept
+     in key-finder.json on the "state" branch of the Valve Finder repository (a branch no site is built from). All three
+     sites share one address, so the owner key he entered on Valve Finder (vf.owner) is at hand here: a device with it
+     reads and writes, a device without it only reads. Merging never loses anything: played seconds take the larger
+     figure for each day and speed; a shape takes whichever answer was given later. */
+  var SYNC = (function () {
+    var REPO = "lordfran28/Valve-Finder", BRANCH = "state", FILE = "key-finder.json", AFTER = [1, 1, 3, 7, 14, 30, 60];
+    var timer = null, busy = null;
+    function token() { return get("vf.owner"); }
+    function b64(t) { var b = new TextEncoder().encode(t), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+    function unb64(t) { var s = atob(String(t).replace(/\s/g, "")), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
+    function local() {
+      var o = { v: 1, played: {}, shapes: getJSON("kf.shapes", {}), speed: {}, learning: get("kf.learning") || "" };
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i);
+        if (k.indexOf("kf.played:") === 0) o.played[k.slice(10)] = getJSON(k, {});
+        else if (k.indexOf("kf.speed:") === 0) o.speed[k.slice(9)] = get(k); } } catch (e) {}
+      return o;
+    }
+    function graded(x) { return x[1] - AFTER[Math.max(0, Math.min(AFTER.length - 1, x[0]))]; }
+    function merge(r, l) {
+      var o = { v: 1, played: {}, shapes: {}, speed: {}, learning: l.learning || r.learning || "" }, k;
+      [r.played || {}, l.played || {}].forEach(function (src) {
+        Object.keys(src).forEach(function (p) { var days = src[p] || {}; o.played[p] = o.played[p] || {};
+          Object.keys(days).forEach(function (d) { var sp = days[d] || {}; o.played[p][d] = o.played[p][d] || {};
+            Object.keys(sp).forEach(function (s) { o.played[p][d][s] = Math.max(o.played[p][d][s] || 0, +sp[s] || 0); }); }); });
+      });
+      var rs = r.shapes || {}, ls = l.shapes || {};
+      for (k in rs) if (rs[k] && rs[k].length >= 2) o.shapes[k] = rs[k];
+      for (k in ls) if (ls[k] && ls[k].length >= 2 && (!o.shapes[k] || graded(ls[k]) >= graded(o.shapes[k]))) o.shapes[k] = ls[k];
+      for (k in (r.speed || {})) o.speed[k] = r.speed[k];
+      for (k in (l.speed || {})) o.speed[k] = l.speed[k];
+      return o;
+    }
+    function norm(o) { return JSON.stringify([o.played || {}, o.shapes || {}, o.speed || {}, o.learning || ""], function (key, v) {
+      if (v && typeof v === "object" && !Array.isArray(v)) { var s = {}; Object.keys(v).sort().forEach(function (q) { s[q] = v[q]; }); return s; } return v; }); }
+    function apply(o, l) {
+      var changed = false;
+      Object.keys(o.played).forEach(function (p) { var v = JSON.stringify(o.played[p]); if (JSON.stringify(l.played[p] || null) !== v) { put("kf.played:" + p, v, true); changed = true; } });
+      if (JSON.stringify(o.shapes) !== JSON.stringify(l.shapes)) { put("kf.shapes", JSON.stringify(o.shapes), true); changed = true; }
+      Object.keys(o.speed).forEach(function (p) { if (l.speed[p] == null) put("kf.speed:" + p, o.speed[p], true); });
+      if (!l.learning && o.learning) put("kf.learning", o.learning, true);
+      return changed;
+    }
+    function read() {
+      var t = token();
+      if (!t) return fetch("https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/" + FILE, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) return { ok: r.status === 404, json: null, sha: null }; return r.json().then(function (j) { return { ok: true, json: j, sha: null }; }); });
+      return fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE + "?ref=" + BRANCH, { cache: "no-store", headers: { "Authorization": "Bearer " + t, "Accept": "application/vnd.github+json" } })
+        .then(function (r) { if (!r.ok) return { ok: r.status === 404, json: null, sha: null };
+          return r.json().then(function (j) { return { ok: true, json: JSON.parse(unb64(j.content || "")), sha: j.sha || null }; }); });
+    }
+    function write(o, sha) {
+      var body = { message: "Practice", content: b64(JSON.stringify(o) + "\n"), branch: BRANCH }; if (sha) body.sha = sha;
+      return fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE, { method: "PUT", cache: "no-store", keepalive: true,
+        headers: { "Authorization": "Bearer " + token(), "Accept": "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.ok ? "ok" : (r.status === 409 || r.status === 422) ? "again" : "no"; });
+    }
+    function once(tries) {
+      return read().then(function (got) {
+        if (!got.ok) return false;
+        var r = got.json || {}, l = local(), o = merge(r, l), changed = apply(o, l);
+        if (!token() || norm(o) === norm(r)) return changed;
+        return write(o, got.sha).then(function (res) { if (res === "again" && tries > 0) return once(tries - 1); return changed; });
+      });
+    }
+    function sync() {
+      if (busy) return busy;
+      busy = once(2).catch(function () { return false; }).then(function (changed) { busy = null;
+        if (changed) { try { window.dispatchEvent(new Event("kf-synced")); } catch (e) {} }
+        return changed; });
+      return busy;
+    }
+    function soon(ms) { clearTimeout(timer); timer = setTimeout(sync, ms || 6000); }
+    return { sync: sync, soon: soon };
+  })();
+  var put0 = put;
+  put = function (k, v, quiet) { put0(k, v); if (!quiet && /^kf\.(played:|shapes$|learning$)/.test(k)) SYNC.soon(k === "kf.shapes" ? 4000 : 20000); };
+  setTimeout(SYNC.sync, 1200);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) SYNC.soon(1500); });
+
+  window.kfPractice = { kb: kb, span: span, style: style, today: today, speedOf: speedOf, playedOf: playedOf, whenText: whenText, songPath: songPath, getJSON: getJSON, put: function (k, v) { put(k, v); }, sync: SYNC.sync };
 
   /* ---------- Song pages ---------- */
   var dataEl = document.getElementById("kf-data");

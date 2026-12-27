@@ -550,6 +550,8 @@ $("voiceoff").addEventListener("click", function(){
 $("pair").addEventListener("click", showPair);
 window.addEventListener("hashchange", route);
 route();
+/* progress that came in from another device */
+window.addEventListener("kf-synced", function(){ if (!$("view-library").hidden) renderLibrary(); });
 })();
 </script>
 </body>

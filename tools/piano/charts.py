@@ -123,6 +123,8 @@ MORE.update({
  'raindrops-keep-fallin-on-my-head': ('Raindrops Keep Fallin’ on My Head', True),
  'just-like-starting-over': ('(Just Like) Starting Over', True),
  'heart-and-soul': ('Heart and Soul', True),
+ 'break-it-to-me-gently': ('Break It to Me Gently', True),
+ 'tie-a-yellow-ribbon': ('Tie a Yellow Ribbon Round the Old Oak Tree', True),
 })
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 

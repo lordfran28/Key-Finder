@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T02:07:56Z",
+ "generatedAt": "2026-12-28T03:03:02Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -46,6 +46,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:21Z",
    "key": "A major"
+  },
+  {
+   "id": "break-it-to-me-gently",
+   "page": "songs/break-it-to-me-gently/",
+   "title": "Break It to Me Gently",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T03:03:01Z",
+   "key": "F major"
   },
   {
    "id": "brucio-di-te",

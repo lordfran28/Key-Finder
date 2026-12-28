@@ -1,7 +1,16 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T01:59:05Z",
+ "generatedAt": "2026-12-28T02:01:35Z",
  "songs": [
+  {
+   "id": "just-like-starting-over",
+   "page": "songs/just-like-starting-over/",
+   "title": "(Just Like) Starting Over",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T02:01:34Z",
+   "key": "E♭ major"
+  },
   {
    "id": "j-w-dick-1897-rag",
    "page": "songs/j-w-dick-1897-rag/",

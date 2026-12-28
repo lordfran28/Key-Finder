@@ -23,7 +23,8 @@ PAIRS = {
 for _s, _d, _p in (('send-her-to-me', 'a17', 'sendher'), ('dicitencello-vuje', 'a1', 'dici'), ('kogda-vesna-pridyot', 'a3', 'vesna'),
                    ('noch', 'a6', 'noch'), ('stariy-klen', 'a2', 'klen'), ('ty-moy-bog', 'a5', 'tmb'), ('ive-got-my-love-to-keep-me-warm', 'm', 'ivgot'),
                    ('ulybnis', 'a7', 'ulyb'), ('youre-nobody-till-somebody-loves-you', 'a9', 'nobody'), ('raindrops-keep-fallin-on-my-head', 'a10', 'rain'),
-                   ('just-like-starting-over', 'a8', 'jlso')):
+                   ('just-like-starting-over', 'a8', 'jlso'),
+                   ('heart-and-soul', 'a11', 'heart')):
     PAIRS[_s] = (f'/home/claude/{_d}/b/{_p}-voice-open.mp3', f'/home/claude/{_d}/b/{_p}-guitar-open.mp3')
 # songs with no guitar page: the record itself (kept locked as it is), for the pitch only
 RECORDS = {

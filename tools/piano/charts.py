@@ -122,6 +122,7 @@ MORE.update({
  'youre-nobody-till-somebody-loves-you': ('You’re Nobody Till Somebody Loves You', True),
  'raindrops-keep-fallin-on-my-head': ('Raindrops Keep Fallin’ on My Head', True),
  'just-like-starting-over': ('(Just Like) Starting Over', True),
+ 'heart-and-soul': ('Heart and Soul', True),
 })
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 

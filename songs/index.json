@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T02:01:35Z",
+ "generatedAt": "2026-12-28T02:07:56Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -208,6 +208,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:01Z",
    "key": "F major"
+  },
+  {
+   "id": "heart-and-soul",
+   "page": "songs/heart-and-soul/",
+   "title": "Heart and Soul",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T02:07:56Z",
+   "key": "D major"
   },
   {
    "id": "how-deep-is-the-ocean",

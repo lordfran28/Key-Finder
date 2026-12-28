@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T04:09:42Z",
+ "generatedAt": "2026-12-28T10:56:40Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -30,6 +30,15 @@
    "key": "F major"
   },
   {
+   "id": "always",
+   "page": "songs/always/",
+   "title": "Always",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "are-you-lonesome-tonight",
    "page": "songs/are-you-lonesome-tonight/",
    "title": "Are You Lonesome Tonight",
@@ -46,6 +55,24 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:21Z",
    "key": "A major"
+  },
+  {
+   "id": "blue-skies",
+   "page": "songs/blue-skies/",
+   "title": "Blue Skies",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "F major"
+  },
+  {
+   "id": "body-and-soul",
+   "page": "songs/body-and-soul/",
+   "title": "Body and Soul",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:39Z",
+   "key": "C major"
   },
   {
    "id": "break-it-to-me-gently",
@@ -147,6 +174,15 @@
    "key": "F major"
   },
   {
+   "id": "embraceable-you",
+   "page": "songs/embraceable-you/",
+   "title": "Embraceable You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "F major"
+  },
+  {
    "id": "everything-happens-to-me",
    "page": "songs/everything-happens-to-me/",
    "title": "Everything Happens to Me",
@@ -244,6 +280,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:08Z",
    "key": "B♭ minor / D♭ major"
+  },
+  {
+   "id": "how-long-has-this-been-going-on",
+   "page": "songs/how-long-has-this-been-going-on/",
+   "title": "How Long Has This Been Going On",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "F major"
   },
   {
    "id": "i-cant-get-started",
@@ -534,6 +579,15 @@
    "key": "F major"
   },
   {
+   "id": "more-than-you-know",
+   "page": "songs/more-than-you-know/",
+   "title": "More Than You Know",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "B♭ major"
+  },
+  {
    "id": "deh-vieni-alla-finestra",
    "page": "songs/deh-vieni-alla-finestra/",
    "title": "Mozart – Deh vieni alla finestra",
@@ -687,6 +741,15 @@
    "key": "G major"
   },
   {
+   "id": "stardust",
+   "page": "songs/stardust/",
+   "title": "Stardust",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:39Z",
+   "key": "B♭ major"
+  },
+  {
    "id": "that-old-feeling",
    "page": "songs/that-old-feeling/",
    "title": "That Old Feeling",
@@ -712,6 +775,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:17Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "the-man-i-love",
+   "page": "songs/the-man-i-love/",
+   "title": "The Man I Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:39Z",
+   "key": "C major"
   },
   {
    "id": "the-nearness-of-you",
@@ -793,6 +865,24 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:20Z",
    "key": "D major"
+  },
+  {
+   "id": "what-is-this-thing-called-love",
+   "page": "songs/what-is-this-thing-called-love/",
+   "title": "What Is This Thing Called Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "B♭ major"
+  },
+  {
+   "id": "whatll-i-do",
+   "page": "songs/whatll-i-do/",
+   "title": "What’ll I Do",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:40Z",
+   "key": "B♭ major"
   },
   {
    "id": "when-your-lover-has-gone",

@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T10:56:43Z",
+ "generatedAt": "2026-12-28T10:56:45Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -28,6 +28,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:05Z",
    "key": "F major"
+  },
+  {
+   "id": "after-youve-gone",
+   "page": "songs/after-youve-gone/",
+   "title": "After You’ve Gone",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "G major"
   },
   {
    "id": "aint-misbehavin",
@@ -109,6 +118,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:13Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "bye-bye-blackbird",
+   "page": "songs/bye-bye-blackbird/",
+   "title": "Bye Bye Blackbird",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "F major"
   },
   {
    "id": "caccini-amarilli-mia-bella",
@@ -199,6 +217,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:10Z",
    "key": "E major"
+  },
+  {
+   "id": "exactly-like-you",
+   "page": "songs/exactly-like-you/",
+   "title": "Exactly Like You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "A♭ major"
   },
   {
    "id": "apres-un-reve",
@@ -325,6 +352,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:25:12Z",
    "key": "A major"
+  },
+  {
+   "id": "i-cant-give-you-anything-but-love",
+   "page": "songs/i-cant-give-you-anything-but-love/",
+   "title": "I Can’t Give You Anything but Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "F major"
   },
   {
    "id": "i-cover-the-waterfront",
@@ -570,6 +606,15 @@
    "key": "D major"
   },
   {
+   "id": "makin-whoopee",
+   "page": "songs/makin-whoopee/",
+   "title": "Makin’ Whoopee",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "manhattan",
    "page": "songs/manhattan/",
    "title": "Manhattan",
@@ -595,6 +640,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-28T10:56:42Z",
    "key": "E♭ major"
+  },
+  {
+   "id": "memories-of-you",
+   "page": "songs/memories-of-you/",
+   "title": "Memories of You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "D♭ major"
   },
   {
    "id": "misty",
@@ -642,6 +696,15 @@
    "key": "D major"
   },
   {
+   "id": "my-blue-heaven",
+   "page": "songs/my-blue-heaven/",
+   "title": "My Blue Heaven",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:45Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "my-funny-valentine",
    "page": "songs/my-funny-valentine/",
    "title": "My Funny Valentine",
@@ -667,6 +730,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:04Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "my-melancholy-baby",
+   "page": "songs/my-melancholy-baby/",
+   "title": "My Melancholy Baby",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "C major"
   },
   {
    "id": "my-one-and-only-love",
@@ -703,6 +775,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:04Z",
    "key": "A major, then B♭ major"
+  },
+  {
+   "id": "on-the-sunny-side-of-the-street",
+   "page": "songs/on-the-sunny-side-of-the-street/",
+   "title": "On the Sunny Side of the Street",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:44Z",
+   "key": "B♭ major"
   },
   {
    "id": "our-love-is-here-to-stay",

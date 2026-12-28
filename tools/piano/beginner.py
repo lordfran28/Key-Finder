@@ -18,9 +18,10 @@ CAP = 12
 NAMES_FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
 NAMES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 KIND_PCS = {'': [0, 4, 7], 'maj7': [0, 4, 7, 11], '6': [0, 4, 7, 9], 'm': [0, 3, 7], 'm7': [0, 3, 7, 10], 'm6': [0, 3, 7, 9],
-            '7': [0, 4, 7, 10], '7sus4': [0, 5, 7, 10], 'sus4': [0, 5, 7], 'm7b5': [0, 3, 6, 10], 'dim7': [0, 3, 6, 9]}
+            '7': [0, 4, 7, 10], '7sus4': [0, 5, 7, 10], 'sus4': [0, 5, 7], 'm7b5': [0, 3, 6, 10], 'dim7': [0, 3, 6, 9],
+            '7#5': [0, 4, 8, 10]}       # 7#5 only where FIXES asks for it
 GROUP = {'': 'M', 'maj7': 'M', '6': 'M', 'm': 'm', 'm7': 'm', 'm6': 'm', '7': '7', '7sus4': 's', 'sus4': 'S',
-         'm7b5': 'h', 'dim7': 'o'}
+         'm7b5': 'h', 'dim7': 'o', '7#5': '7'}
 
 def root_name(name):
     return re.match(r'^([A-G][#b]?)', name).group(1)
@@ -214,7 +215,7 @@ def reduce(C, vp=None, cap=CAP, log=None):
             pcs = pcs_of(rn, k)
             f = sum(fit(pcs, s['sung']) for s in ss)
             return f + 0.25 * kinds.get(k, 0)
-        cands = [k for k in KIND_PCS if GROUP[k] == g[1]]
+        cands = [k for k in KIND_PCS if GROUP[k] == g[1] and k != '7#5']
         # keep to what the chart uses, plus the 6th for a major 7th (a sung root rubs the 7th)
         use = set(kinds) | ({'6'} if 'maj7' in kinds else set()) | ({'m7'} if 'm6' in kinds else set())
         best = max([k for k in cands if k in use], key=score)
@@ -390,7 +391,7 @@ FIXES = {
 def fix(slug, S):
     for bi, chs in FIXES.get(slug, {}).items():
         ss = [s for s in S if s['bar'] == int(bi)]
-        for s, c in zip(ss, chs): s['ch'] = plain(c)
+        for s, c in zip(ss, chs): s['ch'] = (root_name(c), '7#5') if c.endswith('7#5') else plain(c)
     return S
 
 def override(slug, S, C=None):

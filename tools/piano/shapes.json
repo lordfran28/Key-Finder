@@ -1692,5 +1692,19 @@
 ],
 "form": "Root and 5th + rootless",
 "occ": 0
+},
+"3:7#5:3": {
+"name": "Eb7#5",
+"lh": [
+39,
+49
+],
+"rh": [
+59,
+61,
+67
+],
+"form": "Shell + rootless",
+"occ": 0
 }
 }

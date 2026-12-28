@@ -118,6 +118,9 @@ MORE.update({
  'noch': ('Ночь', True),
  'stariy-klen': ('Старый клён', True),
  'ty-moy-bog': ('Ты мой бог', True),
+ 'ulybnis': ('Улыбнись', True),
+ 'youre-nobody-till-somebody-loves-you': ('You’re Nobody Till Somebody Loves You', True),
+ 'raindrops-keep-fallin-on-my-head': ('Raindrops Keep Fallin’ on My Head', True),
 })
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 

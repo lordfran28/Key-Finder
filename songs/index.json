@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T01:29:53Z",
+ "generatedAt": "2026-12-28T01:59:05Z",
  "songs": [
   {
    "id": "j-w-dick-1897-rag",
@@ -579,6 +579,15 @@
    "key": "D, then E♭"
   },
   {
+   "id": "raindrops-keep-fallin-on-my-head",
+   "page": "songs/raindrops-keep-fallin-on-my-head/",
+   "title": "Raindrops Keep Fallin’ on My Head",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:59:05Z",
+   "key": "D♭ major"
+  },
+  {
    "id": "send-her-to-me",
    "page": "songs/send-her-to-me/",
    "title": "Send Her to Me",
@@ -795,6 +804,15 @@
    "key": "C major"
   },
   {
+   "id": "youre-nobody-till-somebody-loves-you",
+   "page": "songs/youre-nobody-till-somebody-loves-you/",
+   "title": "You’re Nobody Till Somebody Loves You",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:59:05Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "gorod-vlyublyonnyh-lyudey",
    "page": "songs/gorod-vlyublyonnyh-lyudey/",
    "title": "Город влюблённых людей",
@@ -910,6 +928,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:07Z",
    "key": "B major and G sharp minor"
+  },
+  {
+   "id": "ulybnis",
+   "page": "songs/ulybnis/",
+   "title": "Улыбнись",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:59:04Z",
+   "key": "G major"
   },
   {
    "id": "ya-vas-lyubil",

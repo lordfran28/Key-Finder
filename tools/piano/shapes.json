@@ -1636,5 +1636,61 @@
 ],
 "form": "Shell + rootless",
 "occ": 0
+},
+"5:7#5:5": {
+"name": "F7#5",
+"lh": [
+41,
+51
+],
+"rh": [
+61,
+63,
+69
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"1:m6:1": {
+"name": "Dbm6",
+"lh": [
+37,
+44
+],
+"rh": [
+58,
+64,
+68
+],
+"form": "Root and 5th + rootless",
+"occ": 0
+},
+"8:dim7:8": {
+"name": "Abdim7",
+"lh": [
+44,
+53
+],
+"rh": [
+59,
+62,
+65
+],
+"form": "Shell + rootless",
+"occ": 0
+},
+"6:6:6": {
+"name": "Gb6",
+"lh": [
+42,
+49
+],
+"rh": [
+61,
+63,
+70
+],
+"form": "Root and 5th + rootless",
+"occ": 0
 }
 }

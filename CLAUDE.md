@@ -96,5 +96,6 @@ The same rules as Fret Finder.
 
 - Built: the library, the owner page, the song-page look, the import tool and the song-list workflow; slower tracks; the music stand, the shape book and the library's progress (5 November).
 - 98 songs (27 December: 54 more from Fret Finder's shelf, piano track only; wrong chords put right in twenty; 139 shapes in the shape book). The first 40 were built with the tools in `tools/piano/` (see its README). On 8 November every song was rearranged for a beginner: 5 to 15 chords a song (most 12), one shape per chord across the shelf, 106 shapes in the shape book instead of 684. The singer's tracks were rebuilt over the new piano.
+- 28 December 2026: 39 old standards published in 1930 or before, from Wikifonia lead sheets (153 songs, 148 shapes). They have no guitar page or record: `tools/piano/standards.py` holds each song's form and its beginner's chords, written by hand against the sheet; the tune and words come from the sheet, and the second track, “With the tune”, is the same piano playing what he sings an octave up.
 - The look now matches the sister sites (see Look and paintings).
 - Live at https://lordfran28.github.io/Key-Finder/ (repository lordfran28/Key-Finder, Pages from `main`, root).

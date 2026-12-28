@@ -4,7 +4,7 @@
 import sys, os, json, re, html, subprocess
 import numpy as np, scipy.io.wavfile as w
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import charts, arrange, page, piano, beginner, voices
+import charts, arrange, page, piano, beginner, voices, standards
 
 def decode(path):
     tmp = path + '.tmp.wav'
@@ -54,7 +54,7 @@ def know_html(A, ar, meta):
 <p>Each chord has one shape for the whole song. When a chord comes back, your hands go back to the same keys.</p>
 <p><b>Left hand:</b> a shell, the root with the 7th (or the 5th) above it, low and held with the pedal.</p>
 <p><b>Right hand:</b> three notes close together. On 7th and 6th chords the root is left out, because the left hand has it.</p>
-<p>The chords are the song’s own, played plainly. The guitar arrangement’s passing chords and colours are left out.</p>
+<p>{meta.get('chords_note', 'The chords are the song’s own, played plainly. The guitar arrangement’s passing chords and colours are left out.')}</p>
 <table><tr><th>Chord</th><th>Left hand</th><th>Right hand, bottom to top</th></tr>{rows}</table>
 <h2>The fills</h2>
 <p>Only where you rest at the end of a bar, and no more than one in eight bars.</p>
@@ -63,6 +63,28 @@ def know_html(A, ar, meta):
 <ol><li>The {meta['nshapes']} shapes on their own, one hand and then both, until you can find each without looking.</li>
 <li>Left hand alone with the track, then right hand alone, then together, slowly.</li>
 <li>Sing over it before the fills; add the fills last.</li></ol>"""
+
+def finish_standard(C, A):
+    """The words against each chord, and the fills in the song's swing."""
+    for b, c in zip(A['bars'], C['bars']):
+        w = {x['at']: x['w'] for x in c['chords']}
+        for s in b['segs']: s['w'] = w.get(s['at'], '')
+        if b['fill'] and C['std']['swing']:
+            spb = (c['end'] - c['start']) / c['beats']
+            f = lambda t: c['start'] + standards.swing((t - c['start']) / spb + 1e-6) * spb
+            for e in A['events']:
+                if e['seg'] == b['fill']['id']: e['t'], e['off'] = f(e['t']), f(e['off'])
+
+def standard_meta(meta, C, ar):
+    ms = [n['m'] for n in C['tune']]; std = C['std']
+    nn = lambda m: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][m % 12] + str(m // 12 - 1)
+    meta['lede'] = (f"For your voice and piano, in {meta['key_disp']}. {meta['nshapes']} chords, each with one shape that stays the same every time it comes back. "
+                    "The left hand plays the root with the 7th or 5th; the right hand plays three notes close together. "
+                    "“With the tune” plays what you sing above the chords, an octave up.")
+    meta['facts'] += [('You sing', f'{nn(min(ms))} to {nn(max(ms))}'), ('First note', nn(ms[0]))]
+    meta['chords_note'] = 'The chords are the song’s own, played plainly, with the passing chords left out.'
+    meta['credits'] = (f"{html.escape(std['by'])}, {std['year']}. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0). "
+                       "Shells and rootless voicings after Mark Levine, <i>The Jazz Piano Book</i>. Tune from a lead sheet of the song.")
 
 def page_shapes(slug):
     """The shapes the song's page on the shelf uses now: {chord: (left hand, right hand, form)}."""
@@ -76,7 +98,8 @@ def page_shapes(slug):
     return out
 
 def run(slug, audio=True, from_page=False):
-    C = charts.chart(slug, from_page=from_page)
+    std = standards.SONGS.get(slug)             # an old standard from its lead sheet: no guitar page, no record
+    C = standards.chart(slug) if std else charts.chart(slug, from_page=from_page)
     if slug == 'barquito-de-papel': C['bpm'] = C['bpm'] or 112
     if not C.get('meter'): C['meter'] = 4
     # Songs whose chart has no voice line (the Elvis records): the bars where the singer holds the end
@@ -85,13 +108,14 @@ def run(slug, audio=True, from_page=False):
     for b in C['bars']:
         if b['label'] in held and not b.get('voc'):
             b['voc'] = '█' * (C['meter'] * 2 - 4) + '····'
-    vp = voices.pitch(slug)
+    vp = None if std else voices.pitch(slug)
     log = []
-    if from_page:                               # the page's own chart, with only the bars corrected by hand changed
+    if std: S = None                            # its chords are already the beginner's, written by hand
+    elif from_page:                               # the page's own chart, with only the bars corrected by hand changed
         S = beginner.slots(C); beginner.fix(slug, S)
     else:
         S = beginner.reduce(C, vp, log=log); beginner.override(slug, S, C); beginner.fix(slug, S)
-    C = beginner.to_chart(C, S)
+    if S is not None: C = beginner.to_chart(C, S)
     sung = beginner.Sung(vp) if vp is not None else None
     ar = arrange.Arranger(C)
     seq = []
@@ -130,6 +154,7 @@ def run(slug, audio=True, from_page=False):
         for n, sh in page_shapes(slug).items():
             if n in ar.fixed: ar.fixed[n] = sh
     A = ar.run(); limit_tips(A)
+    if std: finish_standard(C, A)
     for b in A['bars']:
         if b['n'] in held: b['voc'] = ''
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', slug); os.makedirs(out, exist_ok=True)
@@ -137,9 +162,12 @@ def run(slug, audio=True, from_page=False):
     length = max(e['off'] for e in A['events']) + 2.5
     if audio:
         x = piano.render(A['events'], length)
-        piano.write_mp3(x, os.path.join(out, f'{slug}-piano.mp3'))
-        v, kind = voices.stem(slug)
-        if v is not None:
+        piano.write_mp3(x, os.path.join(out, f'{slug}-piano.mp3'), rate='96k' if std else '160k')
+        v, kind = (None, None) if std else voices.stem(slug)
+        if std:                                 # the tune over it, on the same piano, an octave above his voice
+            y = piano.render([dict(t=n['t'], off=n['off'], midi=n['m'] + 12, vel=0.62) for n in C['tune']], length)
+            piano.write_mp3(x + y, os.path.join(out, f'{slug}-tune.mp3'), rate='96k')
+        elif v is not None:
             if kind == 'record':
                 piano.write_mp3(v, os.path.join(out, f'{slug}-voice.mp3'), peak=0.89, fade=0.5)
                 tracks.append(('The record', f'{slug}-voice.mp3.locked', True))
@@ -150,9 +178,10 @@ def run(slug, audio=True, from_page=False):
                 mix = xx * 0.8 / r(xx) * 0.12 + vv / r(vv) * 0.12
                 piano.write_mp3(mix, os.path.join(out, f'{slug}-voice.mp3'))
                 tracks.append(('With the singer', f'{slug}-voice.mp3.locked', True))
-    elif voices.pair(slug) is not None:
+    elif not std and voices.pair(slug) is not None:
         tracks.append(('With the singer' if voices.pair(slug)[1] else 'The record', f'{slug}-voice.mp3.locked', True))
-    if voices.pair(slug) is None and C.get('keep_locked'):
+    if std: tracks.append(('With the tune', f'{slug}-tune.mp3', False))
+    elif voices.pair(slug) is None and C.get('keep_locked'):
         prev = open(os.path.join('/home/claude/key-finder/songs', slug, 'index.html'), encoding='utf-8').read()
         lab = re.search(r'data-src="' + re.escape(C['keep_locked']) + r'"[^>]*>([^<]*)<', prev)
         tracks.append((html.unescape(lab.group(1)) if lab else 'With the singer', C['keep_locked'], 'keep'))
@@ -164,6 +193,7 @@ def run(slug, audio=True, from_page=False):
                 lede=f"For your voice and piano, in {kd or 'the key of the guitar arrangement'}, on the same bars and timing as the guitar arrangement. {nsh} chords, each with one shape that stays the same every time it comes back. The left hand plays the root with the 7th or 5th; the right hand plays three notes close together.",
                 facts=[('Key', kd), ('Tempo', f"about {int(round(C['bpm']))} a minute" if C.get('bpm') else 'free'), ('Bars', str(len(A['bars']))), ('Shapes', str(nsh)), ('Fills', str(nfill))],
                 credits='Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0). Shells and rootless voicings after Mark Levine, <i>The Jazz Piano Book</i>. Chords from the guitar arrangement.')
+    if std: standard_meta(meta, C, ar)
     page.build(meta, A, know_html(A, ar, meta), tracks, os.path.join(out, 'index.html'))
     json.dump(dict(slug=slug, title=C['title'], key=kd, source=C.get('source'), tracks=tracks), open(os.path.join(out, 'meta.json'), 'w'), ensure_ascii=False)
     print(slug, 'bars', len(A['bars']), 'shapes', nsh, 'fills', nfill, 'tracks', [t[0] for t in tracks])

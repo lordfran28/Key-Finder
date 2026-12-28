@@ -1,9 +1,9 @@
 #!/bin/bash
 # Put every built piano page in tools/piano/out onto the Key Finder shelf.
 set -e
-cd /home/claude/key-finder
+cd "$(dirname "$0")/../.."
 for slug in "$@"; do
-  d=/home/claude/key-finder/tools/piano/out/$slug/
+  d=$PWD/tools/piano/out/$slug/
   [ -f "$d/meta.json" ] && [ -f "$d/index.html" ] || continue
   python3 - "$d" "$slug" <<'EOF' > /tmp/kf_args.$$
 import json, sys, os

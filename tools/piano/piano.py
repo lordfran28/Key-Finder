@@ -65,11 +65,11 @@ def render(notes, length):
     out = _reverb(out)
     return out[:int(length * SR)]
 
-def write_mp3(x, path, peak=0.89, fade=1.5):
+def write_mp3(x, path, peak=0.89, fade=1.5, rate='160k'):
     x = x.copy()
     n = int(fade * SR)
     if len(x) > n: x[-n:] *= np.linspace(1, 0, n)[:, None]
     x *= peak / max(1e-6, np.abs(x).max())
     tmp = path + '.wav'
     w.write(tmp, SR, (x * 32767).astype(np.int16))
-    os.system(f'ffmpeg -v error -y -i "{tmp}" -b:a 160k "{path}"'); os.remove(tmp)
+    os.system(f'ffmpeg -v error -y -i "{tmp}" -b:a {rate} "{path}"'); os.remove(tmp)

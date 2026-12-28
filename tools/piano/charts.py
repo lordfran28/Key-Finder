@@ -125,6 +125,7 @@ MORE.update({
  'heart-and-soul': ('Heart and Soul', True),
  'break-it-to-me-gently': ('Break It to Me Gently', True),
  'tie-a-yellow-ribbon': ('Tie a Yellow Ribbon Round the Old Oak Tree', True),
+ 'easy-to-love': ('Easy to Love', True),
 })
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 

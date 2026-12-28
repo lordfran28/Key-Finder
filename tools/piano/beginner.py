@@ -374,14 +374,14 @@ FIXES = {
  'my-love': {57: ['Bb', 'D7']},
  # 27 December 2026
  'dicitencello-vuje': {17: ['A7', 'A7'], 57: ['A7', 'A7']},
- 'kogda-vesna-pridyot': {3: ['Am', 'A7']},
- 'stariy-klen': {14: ['Gm', 'A7'], 38: ['Gm', 'A7'], 62: ['Gm', 'A7'], 16: ['D7', 'Gm'], 24: ['D7', 'Gm'], 40: ['D7', 'Gm'], 48: ['D7', 'Gm'], 64: ['D7', 'Gm'], 72: ['D7', 'Gm'], 94: ['Em', 'C'], 110: ['Em', 'C'], 119: ['Em', 'C']},
  'ty-moy-bog': {0: ['A6', 'A6'], 2: ['A6', 'A6'], 4: ['A6', 'A6'], 77: ['Am', 'B7'], 85: ['Am', 'B7']},
  'youre-nobody-till-somebody-loves-you': {7: ['Eb', 'Eb'], 8: ['F7', 'F7'], 26: ['F7', 'F7'], 27: ['Eb', 'Eb'], 42: ['F#7', 'F#7'], 43: ['E', 'E'], 46: ['F#7', 'B7'], 50: ['Am6', 'Am6']},
  'raindrops-keep-fallin-on-my-head': {12: ['Ab7sus4', 'Ab7'], 21: ['Ab7sus4', 'Ab7'], 30: ['Ab7sus4', 'Ab7'], 31: ['Ab7sus4', 'Ab7'], 40: ['Ab7sus4', 'Ab7'], 51: ['Ab7sus4', 'Ab7'], 52: ['Ab7sus4', 'Ab7'], 61: ['Ab7sus4', 'Ab7'], 70: ['Ab7sus4', 'Ab7'], 1: ['Ebm7', 'Ab7'], 3: ['Ebm7', 'Ab7']},
  'just-like-starting-over': {0: ['Bb7', 'Bb7'], 98: ['F7', 'F7'], 99: ['E', 'E'], 102: ['F7', 'F7'], 103: ['E', 'Abm6']},
  'heart-and-soul': {6: ['D', 'Bm7'], 24: ['G', 'F#7'], 25: ['B7', 'E7'], 26: ['A7', 'D7'], 32: ['D', 'Bm7'], 54: ['Gm6', 'A7'], 55: ['Gm6', 'Gm6'], 56: ['Gm6', 'Gm6'], 59: ['Gm6', 'Gm6']},
  'break-it-to-me-gently': {0: ['Ab', 'Ab'], 1: ['Abm', 'Abm'], 2: ['Eb', 'Eb'], 3: ['Bb7', 'Bb7'], 11: ['C7', 'C7'], 27: ['C7', 'C7'], 38: ['F', 'F']},
+ 'stariy-klen': {2: ['C7', 'C7'], 90: ['D7', 'D7'], 116: ['E7', 'E7']},
+ 'easy-to-love': {6: ['Gm7', 'C7'], 28: ['G7', 'G7']},
  'close-to-you': {23: ['Esus4', 'A']},
 }
 

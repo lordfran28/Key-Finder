@@ -382,6 +382,7 @@ FIXES = {
  'break-it-to-me-gently': {0: ['Ab', 'Ab'], 1: ['Abm', 'Abm'], 2: ['Eb', 'Eb'], 3: ['Bb7', 'Bb7'], 11: ['C7', 'C7'], 27: ['C7', 'C7'], 38: ['F', 'F']},
  'stariy-klen': {2: ['C7', 'C7'], 90: ['D7', 'D7'], 116: ['E7', 'E7']},
  'easy-to-love': {6: ['Gm7', 'C7'], 28: ['G7', 'G7']},
+ 'ya-vstretil-vas': {38: ['Eb', 'Eb'], 108: ['Ab', 'Ab']},
  'close-to-you': {23: ['Esus4', 'A']},
 }
 

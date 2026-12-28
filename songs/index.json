@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T03:47:44Z",
+ "generatedAt": "2026-12-28T03:56:57Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -1009,6 +1009,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:07Z",
    "key": "E major"
+  },
+  {
+   "id": "ya-vstretil-vas",
+   "page": "songs/ya-vstretil-vas/",
+   "title": "Я встретил вас",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T03:56:57Z",
+   "key": "G minor"
   }
  ]
 }

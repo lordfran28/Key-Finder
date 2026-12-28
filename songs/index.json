@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T03:03:29Z",
+ "generatedAt": "2026-12-28T03:47:44Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -136,6 +136,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:05Z",
    "key": "A major"
+  },
+  {
+   "id": "easy-to-love",
+   "page": "songs/easy-to-love/",
+   "title": "Easy to Love",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T03:47:44Z",
+   "key": "F major"
   },
   {
    "id": "everything-happens-to-me",

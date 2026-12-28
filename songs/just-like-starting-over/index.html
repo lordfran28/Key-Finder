@@ -117,6 +117,7 @@ function kb(lh, rh, fill, tones, id) {
   (fill || []).forEach((m, i) => s += dot(m, 'F', String(i + 1)));
   return s + '</svg>';
 }
+const sw = s => s.w ? `<div class="words">${esc(s.w)}</div>` : '';
 const nm = n => n.replace(/(\d)$/, '<sub>$1</sub>');
 // ---------- bars
 const body = $('arr'); let html = ''; let part = null; const barEls = []; let prevDiag = null;
@@ -126,13 +127,13 @@ D.bars.forEach((b, i) => {
     html += `<div class="part-h"><h2>${esc(part ? part[0].toUpperCase() + part.slice(1) : 'Song')}</h2><span>${nb} bar${nb > 1 ? 's' : ''}</span></div><div class="bars">`; }
   let segs = b.segs.map(s => {
     const dk = s.same || s.id, held = dk === prevDiag; prevDiag = dk;
-    if (held) { segDiag[s.id] = lastDrawn; return `<div class="seg"><div class="cn">${esc(s.c)}</div><div class="cont">continues</div>${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}</div>`; }
+    if (held) { segDiag[s.id] = lastDrawn; return `<div class="seg"><div class="cn">${esc(s.c)}</div><div class="cont">continues</div>${sw(s)}${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}</div>`; }
     segDiag[s.id] = lastDrawn = 'k-' + s.id;
     const lhN = s.names.slice(0, s.lh.length), rhN = s.names.slice(s.lh.length);
-    return `<div class="seg" style="flex-grow:${s.beats}"><div class="cn">${esc(s.c)}</div><div class="form">${esc(s.form)}</div>${kb(s.lh, s.rh, null, s.tones, 'k-' + s.id)}<div class="names">L ${lhN.map(x => x.replace(/\d+$/, '')).join(' ')} · R ${rhN.map(x => x.replace(/\d+$/, '')).join(' ')}</div>${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}</div>`;
+    return `<div class="seg" style="flex-grow:${s.beats}"><div class="cn">${esc(s.c)}</div><div class="form">${esc(s.form)}</div>${kb(s.lh, s.rh, null, s.tones, 'k-' + s.id)}<div class="names">L ${lhN.map(x => x.replace(/\d+$/, '')).join(' ')} · R ${rhN.map(x => x.replace(/\d+$/, '')).join(' ')}</div>${sw(s)}${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}</div>`;
   }).join('');
   const voc = b.voc ? `<div class="voc" aria-label="where you sing">${[...b.voc].map(c => `<i class="${c === '█' ? 's' : ''}"></i>`).join('')}</div>` : '';
-  const words = b.words ? `<div class="words">${esc(b.words)}</div>` : '';
+  const words = b.words && !b.segs.some(s => s.w) ? `<div class="words">${esc(b.words)}</div>` : '';
   const fill = b.fill ? `<div class="fill"><div class="fh">Fill into ${esc(b.fill.into)} · ${esc(b.fill.scale)}</div>${kb([], [], b.fill.notes, {}, 'k-' + b.fill.id)}<div class="names">${b.fill.names.map(x => x.replace(/\d+$/, '')).join(' ')}</div></div>` : '';
   html += `<article class="bar" id="bar-${i}"><div class="bh"><button class="seek" data-i="${i}">▶ Bar ${esc(b.n)}</button><span>${Math.floor(b.start / 60)}:${String(Math.floor(b.start % 60)).padStart(2, '0')}</span></div>${voc}${words}<div class="segs">${segs}</div>${fill}</article>`;
 });

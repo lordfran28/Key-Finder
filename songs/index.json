@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T03:03:02Z",
+ "generatedAt": "2026-12-28T03:03:29Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -730,6 +730,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:06Z",
    "key": "D♭ major"
+  },
+  {
+   "id": "tie-a-yellow-ribbon",
+   "page": "songs/tie-a-yellow-ribbon/",
+   "title": "Tie a Yellow Ribbon Round the Old Oak Tree",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T03:03:29Z",
+   "key": "D major"
   },
   {
    "id": "till-there-was-you",

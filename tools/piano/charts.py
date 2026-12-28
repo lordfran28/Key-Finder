@@ -127,6 +127,7 @@ MORE.update({
  'tie-a-yellow-ribbon': ('Tie a Yellow Ribbon Round the Old Oak Tree', True),
  'easy-to-love': ('Easy to Love', True),
  'ya-vstretil-vas': ('Я встретил вас', True),
+ 'you-still-believe-in-me': ('You Still Believe in Me', True),
 })
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 

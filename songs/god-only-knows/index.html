@@ -162,7 +162,7 @@ function frame() {
   let k = -1; for (let i = 0; i < D.bars.length; i++) { if (D.bars[i].start <= t + 0.03) k = i; else break; }
   if (k !== cur) { if (cur >= 0 && barEls[cur]) barEls[cur].classList.remove('now'); cur = k;
     if (k >= 0) { barEls[k].classList.add('now'); const b = D.bars[k]; $('nowline').innerHTML = `Bar <b>${esc(b.n)}</b> · ${b.segs.map(s => esc(s.c)).join(', ')}`;
-      if (follow && !audio.paused) barEls[k].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } }
+      if (follow && !audio.paused) { barEls[k].style.scrollMarginTop = (document.querySelector('.player').offsetHeight + 8) + 'px'; barEls[k].scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); } } }
   lit.forEach(c => c.classList.remove('on')); lit = [];
   for (const e of EV) { if (e[0] > t + 0.02) break; if (e[0] <= t && t < Math.min(e[3], e[0] + 0.9)) {
       const svg = document.getElementById(segDiag[e[4]]); if (!svg) continue;

@@ -19,6 +19,10 @@ PAIRS = {
  'barquito-de-papel': ('bq-with-serrat.mp3.locked', 'bq-guitar-trumpet.mp3'),
  'ochi-chyornye': ('oci-voice.mp3', 'oci-guitar.mp3'),
 }
+# 27 December 2026: the arrangers' own folders; stem.npy is made from their voice.wav (the singer alone)
+for _s, _d, _p in (('send-her-to-me', 'a17', 'sendher'), ('dicitencello-vuje', 'a1', 'dici'), ('kogda-vesna-pridyot', 'a3', 'vesna'),
+                   ('noch', 'a6', 'noch'), ('stariy-klen', 'a2', 'klen'), ('ty-moy-bog', 'a5', 'tmb'), ('ive-got-my-love-to-keep-me-warm', 'm', 'ivgot')):
+    PAIRS[_s] = (f'/home/claude/{_d}/b/{_p}-voice-open.mp3', f'/home/claude/{_d}/b/{_p}-guitar-open.mp3')
 # songs with no guitar page: the record itself (kept locked as it is), for the pitch only
 RECORDS = {
  'are-you-lonesome-tonight': SP + '/imp/lonesome/are-you-lonesome-tonight-full.mp3',

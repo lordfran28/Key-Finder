@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-27T06:03:07Z",
+ "generatedAt": "2026-12-28T01:29:53Z",
  "songs": [
   {
    "id": "j-w-dick-1897-rag",
@@ -91,6 +91,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:06Z",
    "key": "B major"
+  },
+  {
+   "id": "dicitencello-vuje",
+   "page": "songs/dicitencello-vuje/",
+   "title": "Dicitencello vuje",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "A minor"
   },
   {
    "id": "dont-get-around-much-anymore",
@@ -570,6 +579,15 @@
    "key": "D, then E♭"
   },
   {
+   "id": "send-her-to-me",
+   "page": "songs/send-her-to-me/",
+   "title": "Send Her to Me",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "B major"
+  },
+  {
    "id": "seria-fantastico",
    "page": "songs/seria-fantastico/",
    "title": "Sería fantástico",
@@ -795,6 +813,15 @@
    "key": "F minor"
   },
   {
+   "id": "kogda-vesna-pridyot",
+   "page": "songs/kogda-vesna-pridyot/",
+   "title": "Когда весна придёт",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "D minor"
+  },
+  {
    "id": "mne-tebya-uzhe-ne-nado",
    "page": "songs/mne-tebya-uzhe-ne-nado/",
    "title": "Мне тебя уже не надо",
@@ -802,6 +829,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:03Z",
    "key": "D minor"
+  },
+  {
+   "id": "noch",
+   "page": "songs/noch/",
+   "title": "Ночь",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "A minor"
   },
   {
    "id": "obeshchaniya-proshcheniya-i-proshchaniya",
@@ -840,6 +876,15 @@
    "key": "E minor, then F minor, then F sharp minor"
   },
   {
+   "id": "stariy-klen",
+   "page": "songs/stariy-klen/",
+   "title": "Старый клён",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "D minor, then E minor"
+  },
+  {
    "id": "ty-mama",
    "page": "songs/ty-mama/",
    "title": "Ты мама",
@@ -847,6 +892,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:07Z",
    "key": "B♭ major"
+  },
+  {
+   "id": "ty-moy-bog",
+   "page": "songs/ty-moy-bog/",
+   "title": "Ты мой бог",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T01:29:51Z",
+   "key": "A minor, then B minor"
   },
   {
    "id": "u-tvoego-okna",

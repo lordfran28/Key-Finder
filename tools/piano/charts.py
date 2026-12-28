@@ -110,6 +110,15 @@ MORE = {
  'ya-vas-lyubil-e': ('Я вас любил (in E)', True),
  'ya-vas-lyublyu': ('Я Вас люблю', False),
 }
+# Added 27 December 2026, with the singer over the piano. The words shown are the guitar page's one-word cues.
+MORE.update({
+ 'send-her-to-me': ('Send Her to Me', True),
+ 'dicitencello-vuje': ('Dicitencello vuje', True),
+ 'kogda-vesna-pridyot': ('Когда весна придёт', True),
+ 'noch': ('Ночь', True),
+ 'stariy-klen': ('Старый клён', True),
+ 'ty-moy-bog': ('Ты мой бог', True),
+})
 for _s, (_t, _f) in MORE.items(): SONGS.setdefault(_s, (_t, None, None, None, _f, ''))
 
 # songs whose folder on the Fret Finder shelf has another name

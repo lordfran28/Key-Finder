@@ -1,6 +1,6 @@
 {
  "app": "Key Finder",
- "generatedAt": "2026-12-28T10:56:45Z",
+ "generatedAt": "2026-12-28T10:56:46Z",
  "songs": [
   {
    "id": "just-like-starting-over",
@@ -48,6 +48,15 @@
    "key": "C major"
   },
   {
+   "id": "all-alone",
+   "page": "songs/all-alone/",
+   "title": "All Alone",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "C major"
+  },
+  {
    "id": "always",
    "page": "songs/always/",
    "title": "Always",
@@ -55,6 +64,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-28T10:56:40Z",
    "key": "E♭ major"
+  },
+  {
+   "id": "april-showers",
+   "page": "songs/april-showers/",
+   "title": "April Showers",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "F major"
   },
   {
    "id": "are-you-lonesome-tonight",
@@ -138,6 +156,15 @@
    "key": "E minor"
   },
   {
+   "id": "cant-we-be-friends",
+   "page": "songs/cant-we-be-friends/",
+   "title": "Can’t We Be Friends",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "cesti-si-mantiene-il-mio-amor",
    "page": "songs/cesti-si-mantiene-il-mio-amor/",
    "title": "Cesti – Si mantiene il mio amor",
@@ -163,6 +190,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:06Z",
    "key": "B major"
+  },
+  {
+   "id": "danny-boy",
+   "page": "songs/danny-boy/",
+   "title": "Danny Boy",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:45Z",
+   "key": "C major"
   },
   {
    "id": "dicitencello-vuje",
@@ -606,6 +642,15 @@
    "key": "D major"
   },
   {
+   "id": "lover-come-back-to-me",
+   "page": "songs/lover-come-back-to-me/",
+   "title": "Lover, Come Back to Me",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "D major"
+  },
+  {
    "id": "makin-whoopee",
    "page": "songs/makin-whoopee/",
    "title": "Makin’ Whoopee",
@@ -813,6 +858,15 @@
    "key": "D♭ major"
   },
   {
+   "id": "remember",
+   "page": "songs/remember/",
+   "title": "Remember",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "E♭ major"
+  },
+  {
    "id": "send-her-to-me",
    "page": "songs/send-her-to-me/",
    "title": "Send Her to Me",
@@ -838,6 +892,15 @@
    "instrument": "piano",
    "addedAt": "2026-11-02T09:30:06Z",
    "key": "A major"
+  },
+  {
+   "id": "softly-as-in-a-morning-sunrise",
+   "page": "songs/softly-as-in-a-morning-sunrise/",
+   "title": "Softly, as in a Morning Sunrise",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "A minor"
   },
   {
    "id": "someday-my-prince-will-come",
@@ -945,6 +1008,15 @@
    "kind": "arrangement",
    "instrument": "piano",
    "addedAt": "2026-12-27T06:03:06Z",
+   "key": "C major"
+  },
+  {
+   "id": "the-song-is-ended",
+   "page": "songs/the-song-is-ended/",
+   "title": "The Song Is Ended",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
    "key": "C major"
   },
   {
@@ -1072,6 +1144,15 @@
    "instrument": "piano",
    "addedAt": "2026-12-28T10:56:41Z",
    "key": "C major"
+  },
+  {
+   "id": "without-a-song",
+   "page": "songs/without-a-song/",
+   "title": "Without a Song",
+   "kind": "arrangement",
+   "instrument": "piano",
+   "addedAt": "2026-12-28T10:56:46Z",
+   "key": "D♭ major"
   },
   {
    "id": "you-do-something-to-me",

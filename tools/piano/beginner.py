@@ -383,6 +383,7 @@ FIXES = {
  'stariy-klen': {2: ['C7', 'C7'], 90: ['D7', 'D7'], 116: ['E7', 'E7']},
  'easy-to-love': {6: ['Gm7', 'C7'], 28: ['G7', 'G7']},
  'ya-vstretil-vas': {38: ['Eb', 'Eb'], 108: ['Ab', 'Ab']},
+ 'ive-got-my-love-to-keep-me-warm': {21: ['C7', 'C7'], 62: ['C7', 'C7']},
  'close-to-you': {23: ['Esus4', 'A']},
 }
 
